@@ -257,9 +257,11 @@ def criar_app(pasta=None, chave=None):
             session["csrf"] = secrets.token_urlsafe(32)
 
         def formulario(erro="", status=200):
-            return render_template("contribuir.html", areas=AREAS, erro=erro), status
+            return render_template(
+                "contribuir.html", areas=AREAS, erro=erro, valores=request.form
+            ), status
 
-        if request.method == "GET":
+        if request.method in {"GET", "HEAD"}:
             return formulario()
         if not hmac.compare_digest(
             session["csrf"].encode(), request.form.get("csrf", "").encode()
@@ -360,6 +362,7 @@ def criar_app(pasta=None, chave=None):
         return render_template(
             "contribuir.html",
             areas=AREAS,
+            valores={},
             erro="O envio ultrapassou o limite. Envie até dois arquivos de até 8 MB cada.",
         ), 413
 

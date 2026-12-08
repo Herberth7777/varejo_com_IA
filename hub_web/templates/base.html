@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block titulo %}Hub de experiências com IA no varejo{% endblock %}</title>
+<meta name="description" content="Descubra, teste e compartilhe aplicações de inteligência artificial na rotina de lojas e redes varejistas.">
+<link rel="icon" href="{{ url_for('static',filename='simbolo.png') }}"><link rel="stylesheet" href="{{ url_for('static',filename='hub.css') }}"></head>
+<body><a class="skip" href="#principal">Ir ao conteúdo</a><header><nav>
+<a class="ident" href="{{ url_for('inicio') }}"><img src="{{ url_for('static',filename='simbolo.png') }}" alt="" width="39" height="33"><strong>Varejo com IA</strong></a>
+<div class="links"><a href="{{ url_for('inicio') }}#acervo">Acervo</a><a href="{{ url_for('materiais') }}">Materiais</a><a class="contrib" href="{{ url_for('contribuir') }}">Contribuir <span aria-hidden="true">↗</span></a></div>
+</nav></header><main id="principal">{% block corpo %}{% endblock %}</main>
+<footer><strong>Varejo com IA</strong><span>Hub de experiências com IA no varejo</span><a href="{{ url_for('contribuir') }}">Compartilhar uma experiência ↗</a></footer></body></html>

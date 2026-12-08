@@ -21,3 +21,8 @@ local-java/
 *.p12
 *.jks
 *.key
+
+segredos
+segredos.*
+
+/hub_web/instance/

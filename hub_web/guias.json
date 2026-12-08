@@ -1,0 +1,395 @@
+[
+  {
+    "id": "caixa-28-dias",
+    "area": "Gestão e finanças",
+    "titulo": "Em que dia o caixa fica negativo?",
+    "resumo": "Projete quatro semanas e descubra quais pagamentos explicam a primeira falta de caixa.",
+    "metodo": "Importe os saldos de abertura, as parcelas e a data prevista de liquidação. Abra o fluxo diário e confira o primeiro dia abaixo de zero com os documentos de origem.",
+    "resultado": "No exemplo fictício, o caixa abre com R$ 100 mil. Em 18/12, a folha de R$ 48 mil leva ao primeiro fechamento negativo.",
+    "fonte": "agente_de_controladoria/README.md",
+    "materiais": [
+      [
+        "exemplo.json",
+        "agente_de_controladoria/exemplo.json"
+      ]
+    ]
+  },
+  {
+    "id": "perdas-flv",
+    "area": "Compras e categorias",
+    "titulo": "Onde conferir as perdas do hortifrúti?",
+    "resumo": "Compare vendas, margem e perdas antes da próxima entrega.",
+    "metodo": "Abra o painel do departamento, importe a abertura fictícia e depois a atualização. Filtre por loja e família e confira banana e tomate na origem.",
+    "resultado": "Verifique se o mesmo SKU explica a variação de venda e a variação de perda. O painel deve reconciliar com os dois lotes.",
+    "fonte": "agente_assistente_de_departamento/README.md",
+    "materiais": [
+      [
+        "abertura-ficticia.csv",
+        "agente_assistente_de_departamento/exemplos/abertura-ficticia.csv"
+      ],
+      [
+        "atualizacao-ficticia.csv",
+        "agente_assistente_de_departamento/exemplos/atualizacao-ficticia.csv"
+      ]
+    ]
+  },
+  {
+    "id": "lamina-ofertas",
+    "area": "Marketing e trade",
+    "titulo": "Da oferta de café à lâmina da loja",
+    "resumo": "Confira preço, unidade e condições antes de preparar a peça da campanha.",
+    "metodo": "Mapeie a vigência e os preços por loja. Compare a oferta com o PDV e leve a prova para diagramação e aprovação.",
+    "resultado": "No exemplo, o Centro trabalha com leve 3 e pague 2. A loja Bairro tem preço progressivo e ainda precisa conferir a prova.",
+    "fonte": "agente_de_marketing/AGENTS.md",
+    "materiais": [
+      [
+        "exemplo.json",
+        "agente_de_marketing/exemplo.json"
+      ]
+    ]
+  },
+  {
+    "id": "pontos-negociados",
+    "area": "Marketing e trade",
+    "titulo": "Qual ponto de gôndola ficou sem comprovação?",
+    "resumo": "Cruze as entregas do acordo com as evidências por loja.",
+    "metodo": "Associe cada foto ao ponto, prazo e responsável. Conte os pontos aceitos pelo supervisor e separe os pendentes de análise.",
+    "resultado": "O exemplo tem dois pontos contratados e um com evidência aceita. Confira a fila da loja Bairro.",
+    "fonte": "agente_de_trade_marketing/AGENTS.md",
+    "materiais": [
+      [
+        "exemplo.json",
+        "agente_de_trade_marketing/exemplo.json"
+      ]
+    ]
+  },
+  {
+    "id": "centro-distribuicao",
+    "area": "Sistemas e logística",
+    "titulo": "Acompanhe as caixas até a loja",
+    "resumo": "Localize volumes entre recebimento, separação, expedição e confirmação.",
+    "metodo": "Carregue o lote fictício do CD e acompanhe a mesma demanda por loja, SKU e unidade. Compare os saldos entre etapas consecutivas.",
+    "resultado": "Na demonstração, 14 caixas foram expedidas e 12 confirmadas. Duas aguardam a confirmação pela loja.",
+    "fonte": "plataforma_para_centro_de_distribuicao/README.md",
+    "materiais": [
+      [
+        "exemplo.json",
+        "plataforma_para_centro_de_distribuicao/src/main/resources/exemplo.json"
+      ]
+    ]
+  },
+  {
+    "id": "erp-compras",
+    "area": "Sistemas e logística",
+    "titulo": "Quanto ainda falta receber e pagar?",
+    "resumo": "Acompanhe uma compra com entrega parcial num ERP em Java.",
+    "metodo": "Abra o pedido de 20 unidades, registre recebimento de 16 e confira a fatura. Lance o pagamento parcial e compare estoque com títulos.",
+    "resultado": "No exemplo, quatro unidades ainda estão em aberto e o saldo a pagar é de R$ 120.",
+    "fonte": "criar_ERP_com_IA/README.md",
+    "materiais": [
+      [
+        "exemplo.json",
+        "criar_ERP_com_IA/src/main/resources/exemplo.json"
+      ]
+    ]
+  },
+  {
+    "id": "agenda",
+    "area": "Operação de loja",
+    "titulo": "Encontre uma janela na agenda de abertura",
+    "resumo": "Transforme a agenda do turno em um rascunho de e-mail.",
+    "metodo": "Informe que pode atender entre 9h e 11h, que tem reunião das 9h às 9h30 e treinamento das 10h às 11h. Peça à IA um horário de meia hora e uma resposta para revisão.",
+    "resultado": "Confira se a proposta usa a janela das 9h30 às 10h e revise a mensagem antes do envio.",
+    "fonte": "criando_seu_primeiro_agente_de_ia/README.md",
+    "materiais": []
+  },
+  {
+    "id": "conciliar-fornecedores",
+    "area": "Gestão e finanças",
+    "titulo": "Concilie as parcelas com o razão",
+    "resumo": "Encontre a diferença entre o registro da compra e os títulos do fornecedor.",
+    "metodo": "Use a mesma chave para comparar o documento, débitos e créditos e principal das parcelas. Encaminhe ao Fiscal as pendências de evidência.",
+    "resultado": "O exemplo tem R$ 1.000 no razão e R$ 950 em parcelas. A diferença a explicar é de R$ 50.",
+    "fonte": "agente_financeiro/AGENTS.md",
+    "materiais": [
+      [
+        "exemplo.json",
+        "agente_fiscal/exemplo.json"
+      ]
+    ]
+  },
+  {
+    "id": "fiscal",
+    "area": "Gestão e finanças",
+    "titulo": "Confira a nota antes de encaminhar a compra",
+    "resumo": "Cruze o documento de entrada com o ERP e a posição de eventos.",
+    "metodo": "Compare chave, destinatário, total, protocolo e situação fiscal. Verifique quais evidências de assinatura e validação ainda faltam.",
+    "resultado": "Na demonstração, o XML sintético está sem assinatura. Essa pendência acompanha a compra no Financeiro.",
+    "fonte": "agente_fiscal/AGENTS.md",
+    "materiais": []
+  },
+  {
+    "id": "juridico",
+    "area": "Gestão e finanças",
+    "titulo": "Pesquise as regras do feriado da loja",
+    "resumo": "Prepare a consulta de normas de comércio e trabalho para a unidade.",
+    "metodo": "Informe data, município, UF e categoria profissional. Confira vigência na fonte oficial e procure a convenção aplicável à base territorial.",
+    "resultado": "Entregue à equipe os artigos e as fontes usados, fatos pendentes e decisão que precisa de revisão.",
+    "fonte": "agente_juridico/AGENTS.md",
+    "materiais": []
+  },
+  {
+    "id": "artefatos",
+    "area": "Operação de loja",
+    "titulo": "Transforme a abertura em um checklist",
+    "resumo": "Leve a reunião de abertura ao responsável pelo próximo turno.",
+    "metodo": "Liste pendências, responsáveis, prazos e a evidência necessária para concluir cada tarefa. Gere um relatório editável.",
+    "resultado": "Na demonstração, Compras confere duas entregas comparando a agenda com os comprovantes.",
+    "fonte": "artefatos/AGENTS.md",
+    "materiais": [
+      [
+        "exemplo.json",
+        "artefatos/exemplo.json"
+      ]
+    ]
+  },
+  {
+    "id": "pricing",
+    "area": "Compras e categorias",
+    "titulo": "Qual volume paga uma promoção?",
+    "resumo": "Compare custo, preço de referência e contribuição por unidade. Simule o volume necessário para recompor a contribuição.",
+    "metodo": "Compare custo, preço de referência e contribuição por unidade. Simule o volume necessário para recompor a contribuição.",
+    "resultado": "Confira se o volume calculado é compatível com estoque e capacidade da loja.",
+    "fonte": "agente_de_inteligencia_de_mercado/pricing/AGENTS.md",
+    "materiais": [
+      [
+        "exemplo.json",
+        "agente_de_inteligencia_de_mercado/pricing/exemplo.json"
+      ]
+    ]
+  },
+  {
+    "id": "planograma",
+    "area": "Compras e categorias",
+    "titulo": "Quantas frentes de café cabem na gôndola?",
+    "resumo": "Use largura, profundidade, dimensões dos itens e dias entre reposições para simular a exposição.",
+    "metodo": "Use largura, profundidade, dimensões dos itens e dias entre reposições para simular a exposição.",
+    "resultado": "No exemplo, confronte as frentes propostas com a prateleira de 600 mm.",
+    "fonte": "agente_de_inteligencia_de_mercado/planograma/AGENTS.md",
+    "materiais": [
+      [
+        "exemplo.json",
+        "agente_de_inteligencia_de_mercado/planograma/exemplo.json"
+      ]
+    ]
+  },
+  {
+    "id": "analise-vendas",
+    "area": "Compras e categorias",
+    "titulo": "Separe efeito de preço e de volume",
+    "resumo": "Compare lojas e SKUs equivalentes nos dois períodos. Isole novos itens e itens com venda em apenas um período.",
+    "metodo": "Compare lojas e SKUs equivalentes nos dois períodos. Isole novos itens e itens com venda em apenas um período.",
+    "resultado": "Reconcilie a soma dos efeitos com a variação total de receita.",
+    "fonte": "agente_de_inteligencia_de_mercado/analise_de_dados/AGENTS.md",
+    "materiais": [
+      [
+        "exemplo.json",
+        "agente_de_inteligencia_de_mercado/analise_de_dados/exemplo.json"
+      ]
+    ]
+  },
+  {
+    "id": "categorias",
+    "area": "Compras e categorias",
+    "titulo": "Quais itens sustentam a margem da categoria?",
+    "resumo": "Cruze participação nas vendas, margem e retorno do estoque. Avalie o papel de cada item na categoria.",
+    "metodo": "Cruze participação nas vendas, margem e retorno do estoque. Avalie o papel de cada item na categoria.",
+    "resultado": "Identifique uma decisão de sortimento que o comprador possa validar com a loja.",
+    "fonte": "agente_de_inteligencia_de_mercado/gerenciamento_por_categoria/AGENTS.md",
+    "materiais": [
+      [
+        "exemplo.json",
+        "agente_de_inteligencia_de_mercado/gerenciamento_por_categoria/exemplo.json"
+      ]
+    ]
+  },
+  {
+    "id": "cadastro",
+    "area": "Compras e categorias",
+    "titulo": "Traduza a ficha do fornecedor para o ERP",
+    "resumo": "Mapeie os campos da ficha para o padrão de cadastro da sua empresa.",
+    "metodo": "Extraia os campos com sua origem. Compare descrições e códigos com o cadastro interno e leve as sugestões ao usuário para confirmação.",
+    "resultado": "Confira quais vínculos foram confirmados e quais itens ainda precisam de informação antes da exportação.",
+    "fonte": "agente_de_inteligencia_de_mercado/gerenciamento_por_categoria/plataforma_de_cadastro/README.md",
+    "materiais": [
+      [
+        "ficha-exemplo.json",
+        "agente_de_inteligencia_de_mercado/gerenciamento_por_categoria/plataforma_de_cadastro/ficha-exemplo.json"
+      ],
+      [
+        "padrao-exemplo.json",
+        "agente_de_inteligencia_de_mercado/gerenciamento_por_categoria/plataforma_de_cadastro/padrao-exemplo.json"
+      ]
+    ]
+  },
+  {
+    "id": "compras-acougue",
+    "area": "Compras e categorias",
+    "titulo": "Açougue · Quais cortes geram margem suficiente para sustentar a compra da peça?",
+    "resumo": "Espécie, peça de origem, corte, kg recebidos, kg aproveitáveis, custo do lote e destino das aparas.",
+    "metodo": "Calcule o rendimento por lote como kg aproveitáveis divididos pelos kg recebidos. Concilie cortes, aparas aproveitadas e descarte sem contar a mesma saída duas vezes.",
+    "resultado": "Se o faturamento subir e a margem cair, decomponha por corte e compare custo por kg aproveitável entre lotes equivalentes. Antes de renegociar, confira a pesagem com a desossa.",
+    "fonte": "agente_assistente_de_departamento/acougue/SKILL.md",
+    "materiais": []
+  },
+  {
+    "id": "compras-bazar",
+    "area": "Compras e categorias",
+    "titulo": "Bazar · Quais utilidades ocupam espaço sem remunerar o estoque?",
+    "resumo": "Família de uso, material, saldo diário a custo, custo vendido e calendário de campanhas.",
+    "metodo": "Calcule giro como custo vendido sobre estoque médio a custo no mesmo período. Compare reposição recorrente com a mesma missão de compra.",
+    "resultado": "Para itens sazonais com saldo alto, confira o calendário antes de reduzir o pedido. Para uma linha de reposição, verifique dias disponíveis antes de enxugar o mix.",
+    "fonte": "agente_assistente_de_departamento/bazar/SKILL.md",
+    "materiais": []
+  },
+  {
+    "id": "compras-bebidas",
+    "area": "Compras e categorias",
+    "titulo": "Bebidas · O crescimento veio de mais litros vendidos ou da troca de embalagens?",
+    "resumo": "Litros por unidade, unidades por pack, canal, condição promocional e venda gelada quando identificada.",
+    "metodo": "Converta packs em litros pelo cadastro. Compare receita por litro e litros vendidos dentro do mesmo tipo de bebida. Mantenha retornáveis e depósitos de vasilhame identificados.",
+    "resultado": "Se a receita por unidade aumentar, veja primeiro se a participação das embalagens familiares cresceu. Verifique o saldo do formato em queda antes de atribuir o efeito à preferência.",
+    "fonte": "agente_assistente_de_departamento/bebidas/SKILL.md",
+    "materiais": []
+  },
+  {
+    "id": "compras-congelados",
+    "area": "Compras e categorias",
+    "titulo": "Congelados · Que famílias justificam o espaço disponível nos freezers?",
+    "resumo": "Família, porção, posição no freezer, metros lineares ocupados, disponibilidade e perdas registradas.",
+    "metodo": "Divida a margem em reais pelos metros ocupados no período comparável. Sem medida de espaço, compare margem e participação por família e peça o planograma.",
+    "resultado": "Verifique se uma família de baixo giro teve espaço acessível e dias com saldo. Antes de atribuir perdas a falha de refrigeração, consulte as ocorrências do equipamento.",
+    "fonte": "agente_assistente_de_departamento/congelados/SKILL.md",
+    "materiais": []
+  },
+  {
+    "id": "compras-emporio",
+    "area": "Compras e categorias",
+    "titulo": "Empório · Quais itens de diferenciação sustentam margem sem imobilizar a compra?",
+    "resumo": "Origem, segmento, volume líquido, lote, estoque a custo e pedido mínimo por fornecedor.",
+    "metodo": "Compare margem por SKU e cobertura em dias com base no estoque final e na média diária de unidades vendidas. Separe novidades sem histórico e linhas permanentes.",
+    "resultado": "Se uma referência premium vende pouco mas entrega margem, simule reduzir o lote mínimo antes de retirar o item. Confira prazo de reposição e validade.",
+    "fonte": "agente_assistente_de_departamento/emporio/SKILL.md",
+    "materiais": []
+  },
+  {
+    "id": "compras-flv",
+    "area": "Compras e categorias",
+    "titulo": "FLV · Onde reduzir quebra sem deixar a banca vazia?",
+    "resumo": "Variedade, classificação, origem, lote, unidade, kg recebidos, descartes, remarcações e devoluções.",
+    "metodo": "Compare venda e perda em reais por loja e variedade. Para perda física, divida kg descartados por kg disponíveis no mesmo recorte, identificando estoque inicial e entradas.",
+    "resultado": "Se a perda se concentrar em uma variedade, confira maturação no recebimento, frequência de entrega e saldo vendável. Quantifique o descarte antes de sugerir um lote menor.",
+    "fonte": "agente_assistente_de_departamento/flv/SKILL.md",
+    "materiais": []
+  },
+  {
+    "id": "compras-frios",
+    "area": "Compras e categorias",
+    "titulo": "Frios · O fracionamento melhora a margem depois das sobras de balcão?",
+    "resumo": "Peça, fatiado ou pré-embalado, peso vendido, sobras registradas, validade após abertura e custo por kg.",
+    "metodo": "Compare margem em reais e perda por kg entre apresentações do mesmo produto. Verifique se o CMV já incorpora sobras antes de calcular qualquer resultado ajustado.",
+    "resultado": "Onde o fatiado perde margem, confira tamanho das peças abertas e venda entre aberturas. Compare dias de movimento semelhante antes de ajustar o fracionamento.",
+    "fonte": "agente_assistente_de_departamento/frios/SKILL.md",
+    "materiais": []
+  },
+  {
+    "id": "compras-limpeza",
+    "area": "Compras e categorias",
+    "titulo": "Limpeza · O cliente está comprando mais produto ou migrando para concentrados?",
+    "resumo": "Finalidade, concentração, embalagem, doses informadas no rótulo, promoção e unidades vendidas.",
+    "metodo": "Compare unidades e margem por formato. Para comparar custo de uso, divida preço da embalagem pelas doses declaradas de cada SKU.",
+    "resultado": "Se os litros vendidos caírem, confira a migração para concentrados antes de cortar espaço. Sem rendimento declarado, restrinja a comparação a formatos equivalentes.",
+    "fonte": "agente_assistente_de_departamento/limpeza/SKILL.md",
+    "materiais": []
+  },
+  {
+    "id": "compras-mercearia-doce",
+    "area": "Compras e categorias",
+    "titulo": "Mercearia doce · A promoção ampliou a venda da família ou deslocou vendas de outro formato?",
+    "resumo": "Ocasião, gramatura, marca, calendário promocional, custo, exposição extra e data sazonal.",
+    "metodo": "Compare unidades, quilos e margem da família na campanha com os mesmos dias da semana fora dela. Abra por SKU para identificar queda dos substitutos.",
+    "resultado": "Antes de repetir uma ação, verifique o ganho líquido da família e o estoque remanescente. Em Páscoa ou Natal, alinhe dias até o evento entre anos.",
+    "fonte": "agente_assistente_de_departamento/mercearia-doce/SKILL.md",
+    "materiais": []
+  },
+  {
+    "id": "compras-mercearia-salgada",
+    "area": "Compras e categorias",
+    "titulo": "Mercearia salgada · A margem mudou por preço, tamanho do pacote ou volume dos básicos?",
+    "resumo": "Família, tipo, marca, peso líquido, praça, custo de entrada e data da ação de preço.",
+    "metodo": "Calcule preço por kg e margem ponderada para embalagens comparáveis. Compare a participação de 1 kg e 5 kg por loja em dois períodos equivalentes.",
+    "resultado": "Se o faturamento subir com menos quilos, identifique os SKUs que explicam a diferença e confira custo de reposição antes de propor promoção.",
+    "fonte": "agente_assistente_de_departamento/mercearia-salgada/SKILL.md",
+    "materiais": []
+  },
+  {
+    "id": "compras-padaria",
+    "area": "Compras e categorias",
+    "titulo": "Padaria · Qual fornada precisa mudar de tamanho ou horário?",
+    "resumo": "Produção própria ou revenda, fornada, horário, quantidade produzida, venda, sobra, reaproveitamento e ficha técnica.",
+    "metodo": "Em lotes encerrados, calcule sobra sobre produção em unidades compatíveis. Meça venda por faixa horária e reconcilie transferências de sobras antes de classificar descarte.",
+    "resultado": "Se a última fornada sobrar repetidamente, confronte com faltas anteriores no mesmo dia da semana. Teste mudar um horário ou tamanho e compare o próximo ciclo.",
+    "fonte": "agente_assistente_de_departamento/padaria/SKILL.md",
+    "materiais": []
+  },
+  {
+    "id": "compras-peixes",
+    "area": "Compras e categorias",
+    "titulo": "Peixes · Quanto custa o quilo vendável de cada espécie e apresentação?",
+    "resumo": "Espécie, inteiro ou filé, fresco ou congelado, peso recebido, peso líquido vendável, custo do lote e validade.",
+    "metodo": "Calcule custo por kg vendável por lote. Compare rendimento apenas quando o peso de entrada e o de saída seguem a mesma convenção de pesagem.",
+    "resultado": "Se o filé de menor preço de compra render menos, simule a margem por kg vendável antes de trocar fornecedor. Verifique apresentação e validade do lote em queda.",
+    "fonte": "agente_assistente_de_departamento/peixes/SKILL.md",
+    "materiais": []
+  },
+  {
+    "id": "compras-perfumaria",
+    "area": "Compras e categorias",
+    "titulo": "Perfumaria · Qual benefício ou linha explica a mudança nas vendas de cuidados pessoais?",
+    "resumo": "Benefício, marca, linha, volume, kit, lançamento, SKU do condicionador e identificação de cupom quando disponível.",
+    "metodo": "Compare venda e margem por linha. Com cupons, divida os cupons com shampoo e condicionador pelos cupons com shampoo para medir compra conjunta.",
+    "resultado": "Se um lançamento ganhar participação, verifique o resultado da linha completa e dos itens que perderam venda. Sem cupons, trate complementaridade como hipótese.",
+    "fonte": "agente_assistente_de_departamento/perfumaria/SKILL.md",
+    "materiais": []
+  },
+  {
+    "id": "compras-pet-shop",
+    "area": "Compras e categorias",
+    "titulo": "Pet shop · Há disponibilidade das rações recorrentes e espaço rentável para sachês e petiscos?",
+    "resumo": "Espécie, fase de vida, seco ou úmido, gramatura, saldo por loja e prazo de entrega.",
+    "metodo": "Compare cobertura e margem dentro da mesma espécie e finalidade. Para ração seca compare preço por kg; para sachês, compare a unidade e seu peso.",
+    "resultado": "Se a venda dos pacotes grandes cair, verifique falta e migração para pacotes pequenos. Use dados de compras recorrentes somente quando existir identificação adequada.",
+    "fonte": "agente_assistente_de_departamento/pet-shop/SKILL.md",
+    "materiais": []
+  },
+  {
+    "id": "compras-rotisseria",
+    "area": "Compras e categorias",
+    "titulo": "Rotisseria · Qual prato e turno precisam de ajuste na próxima produção?",
+    "resumo": "Prato, receita, porções preparadas, turno, vendas, sobras, brindes de degustação e custo dos ingredientes.",
+    "metodo": "Calcule porções vendidas sobre porções disponíveis por turno e margem pela ficha técnica vigente. Concilie degustações e transferências antes de apurar descarte.",
+    "resultado": "Se sobra no jantar e falta no almoço, teste redistribuir a produção por turno. Compare o mesmo prato e dia da semana e acompanhe margem e sobra juntas.",
+    "fonte": "agente_assistente_de_departamento/rotisseria/SKILL.md",
+    "materiais": []
+  },
+  {
+    "id": "compras-saudaveis",
+    "area": "Compras e categorias",
+    "titulo": "Saudáveis · Quais necessidades de compra têm variedade suficiente e boa disponibilidade?",
+    "resumo": "Atributo declarado no rótulo, família, porção, preço, estoque e validade. Preserve separadamente os atributos sem glúten, integral e proteico.",
+    "metodo": "Avalie disponibilidade por atributo e margem por SKU. Um produto pode pertencer a dois grupos; deduplique pelo SKU ao consolidar o departamento.",
+    "resultado": "Se um segmento vender pouco, confira cadastro e dias disponíveis antes de retirar itens. Use somente atributos comprovados no cadastro ou rótulo ao classificar produtos.",
+    "fonte": "agente_assistente_de_departamento/saudaveis/SKILL.md",
+    "materiais": []
+  }
+]

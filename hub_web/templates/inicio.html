@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% block corpo %}
+{% if not q and not area and not tipo and pag==1 %}
+<div class="hero"><section><p class="eyebrow">Comunidade de prática</p><h1>Experiências com IA <em>no varejo.</em></h1>
+<p class="lead">Descubra como aplicar inteligência artificial na rotina da sua loja. Experimente um guia e compartilhe o que funcionou com a sua equipe.</p>
+<div class="buttons"><a class="btn" href="#acervo">Explorar o acervo ↓</a><a class="under" href="{{ url_for('contribuir') }}">Enviar um relato ↗</a></div></section>
+<a class="feature" href="{{ url_for('caso',slug='centro-distribuicao') }}"><div class="fhead"><span>Guia em destaque</span><span aria-hidden="true">↗</span></div><h2>Do CD à loja</h2><p>Onde estão as caixas do pedido?</p><dl><div><dt>Previstas</dt><dd>20</dd></div><div><dt>Expedidas</dt><dd>14</dd></div><div><dt>Confirmadas</dt><dd>12</dd></div></dl><small>Centro de distribuição · exemplo fictício</small></a></div>
+{% endif %}
+<section class="catalog" id="acervo"><div class="sectionhead"><div><p class="eyebrow">Biblioteca da comunidade</p><h2>Explore o acervo</h2></div><a class="under" href="{{ url_for('materiais') }}">Ver arquivos para baixar ↗</a></div>
+<form class="filter" action="{{ url_for('inicio') }}#acervo"><label>Buscar por tarefa<input type="search" name="q" value="{{ q }}" maxlength="100" placeholder="Ex.: padaria, caixa, planograma"></label>
+<label>Área<select name="area"><option value="">Todas as áreas</option>{% for a in areas %}<option {% if a==area %}selected{% endif %}>{{ a }}</option>{% endfor %}</select></label>
+<label>Conteúdo<select name="tipo"><option value="">Todos</option>{% for t in ('Guia','Experiência') %}<option {% if tipo==t %}selected{% endif %}>{{ t }}</option>{% endfor %}</select></label><button>Buscar</button></form>
+<p class="count">{{ total }} {{ 'publicação encontrada' if total==1 else 'publicações encontradas' }}{% if q or tipo or area %} · <a href="{{ url_for('inicio') }}#acervo">Limpar filtros</a>{% endif %}</p>
+<div class="grid">{% for c in casos %}<article class="card"><div class="meta"><span>{{ c.tipo }}</span> {{ c.area }}</div><h3><a href="{{ url_for('caso',slug=c.slug) }}">{{ c.titulo }}</a></h3><p>{{ c.resumo }}</p><a class="cardlink" href="{{ url_for('caso',slug=c.slug) }}">Ler {{ 'o guia' if c.tipo=='Guia' else 'o relato' }} <span aria-hidden="true">→</span></a></article>{% else %}<p>Nenhum conteúdo corresponde a esta busca. Tente outra área ou compartilhe a primeira experiência sobre o tema.</p>{% endfor %}</div>
+{% if paginas>1 %}<nav class="pages" aria-label="Paginação">{% if pag>1 %}<a href="{{ url_for('inicio',pagina=pag-1,q=q,area=area,tipo=tipo) }}#acervo">← Anterior</a>{% endif %}<span>Página {{ pag }} de {{ paginas }}</span>{% if pag<paginas %}<a href="{{ url_for('inicio',pagina=pag+1,q=q,area=area,tipo=tipo) }}#acervo">Próxima →</a>{% endif %}</nav>{% endif %}
+</section>{% endblock %}

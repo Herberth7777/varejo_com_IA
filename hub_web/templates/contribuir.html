@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block titulo %}Contribuir · Varejo com IA{% endblock %}{% block corpo %}<section class="reading"><a class="back" href="/#acervo">← Voltar ao acervo</a><p class="eyebrow">Contribuir</p><h1>Conte o que funcionou.</h1><p class="lead">Uma melhoria pequena também ajuda outra loja. Descreva o processo, os passos e o resultado. A equipe revisa o relato e os anexos antes da publicação.</p>
+{% if erro %}<p class="warning" role="alert">{{ erro }}</p>{% endif %}
+<form method="post" enctype="multipart/form-data" action="{{ url_for('contribuir') }}" class="compose"><input type="hidden" name="csrf" value="{{ session.get('csrf','') }}">
+<label>Título<input name="titulo" minlength="5" maxlength="110" required value="{{ request.form.get('titulo','') }}" placeholder="Ex.: Conferência de perdas por turno"></label>
+<label>Área<select name="area" required><option value="">Selecione uma área</option>{% for a in areas %}<option {% if request.form.get('area')==a %}selected{% endif %}>{{ a }}</option>{% endfor %}</select></label>
+<label>Qual era o problema?<textarea name="resumo" minlength="5" maxlength="700" rows="3" required>{{ request.form.get('resumo','') }}</textarea></label>
+<label>Como usou a IA?<textarea name="metodo" minlength="5" maxlength="3500" rows="5" required placeholder="Quais dados entraram e como a equipe conferiu a resposta?">{{ request.form.get('metodo','') }}</textarea></label>
+<label>O que mudou e como você mediu?<textarea name="resultado" minlength="5" maxlength="1400" rows="3" required>{{ request.form.get('resultado','') }}</textarea></label>
+<label>Nome ou apelido para crédito (opcional)<input name="autor" maxlength="90" value="{{ request.form.get('autor','') }}"></label>
+<label>Anexos (opcional)<input name="arquivos" type="file" multiple accept=".png,.jpg,.jpeg,.webp,.pdf,.csv,.json,.txt"><small>Até dois arquivos de 8 MB cada. Imagens, PDF, CSV, JSON ou TXT.</small></label>
+<label class="check"><input type="checkbox" name="permissao" value="sim" required> <span>Tenho autorização para publicar este conteúdo e removi dados pessoais, credenciais e informações confidenciais.</span></label>
+<button class="btn">Enviar para revisão →</button></form></section>{% endblock %}

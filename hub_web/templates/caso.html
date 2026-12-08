@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block titulo %}{{ c.titulo }} · Varejo com IA{% endblock %}{% block corpo %}<article class="reading"><a class="back" href="/#acervo">← Voltar ao acervo</a>
+<p class="eyebrow">{{ c.tipo }} / {{ c.area }}</p><h1>{{ c.titulo }}</h1><p class="lead">{{ c.resumo }}</p><p class="by">Por {{ c.autor }}</p>
+<h2>{{ 'Como experimentar' if c.tipo=='Guia' else 'O que a equipe fez' }}</h2><p class="preserve">{{ c.metodo }}</p>
+<h2>{{ 'O que conferir' if c.tipo=='Guia' else 'Resultado observado' }}</h2><p class="preserve">{{ c.resultado }}</p>
+{% if c.fonte %}<p><a class="under" href="{{ c.fonte }}">Abrir roteiro completo no GitHub ↗</a></p>{% endif %}
+{% if arquivos %}<h2>Arquivos desta publicação</h2><ul class="files">{% for a in arquivos %}<li><a href="{{ url_for('baixar',ident=a.id) }}">{{ a.nome }} ↓</a><small>{{ (a.tamanho / 1024)|round(1) }} KB</small></li>{% endfor %}</ul>{% endif %}
+<div class="endnote"><h2>Testou na sua loja?</h2><p>Conte como adaptou o processo e o que mudou.</p><a class="btn" href="{{ url_for('contribuir') }}">Compartilhar experiência ↗</a></div></article>{% endblock %}

@@ -1,0 +1,81 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cadastro de produtos</title>
+<style>
+:root{--marca:#403c36;--sobre:white;--papel:#f5f3ef;--tinta:#272623;--linha:#dcd8d0;--muted:#625e57;color:var(--tinta);background:var(--papel);font:16px/1.5 "Instrument Sans",system-ui,sans-serif}*{box-sizing:border-box}body{margin:0}header{padding:24px max(5vw,18px);background:var(--marca);color:var(--sobre)}header h1{font-size:clamp(28px,4vw,48px);letter-spacing:-.05em;margin:4px 0;line-height:1.15}main{max-width:1250px;margin:auto;padding:22px clamp(14px,3vw,44px)}h2,h3{letter-spacing:-.035em;line-height:1.2;margin:0 0 12px}h2{font-size:26px}h3{font-size:18px}article,details.bloco{padding:20px;background:#fff;border:1px solid var(--linha);border-radius:12px;margin:16px 0}button,.botao{cursor:pointer;text-decoration:none;color:var(--tinta);background:white;border:1px solid #bab6ae;border-radius:7px;padding:8px 13px;font:inherit;font-weight:600}button:hover,.botao:hover{filter:brightness(.96)}button.primario,.botao.primario{background:var(--marca);border-color:var(--marca);color:var(--sobre)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid currentColor;outline-offset:2px}label{display:grid;gap:4px;color:var(--muted);font-weight:600;font-size:.88rem}input,select,textarea{width:100%;border:1px solid #c2bfb7;border-radius:6px;color:var(--tinta);background:white;padding:8px;font:inherit}textarea{resize:vertical}.acoes,.topo,.campos,.abas,.fluxo{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.topo{justify-content:space-between}.abas{border-bottom:1px solid var(--linha);padding-bottom:9px}.abas button{border:none;background:transparent}.abas .ativo{background:var(--marca);color:var(--sobre)}.fluxo{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;padding:0;list-style:none;border-radius:6px;overflow:hidden}.fluxo li{padding:8px 10px;background:#e8e5df;text-align:center;font-size:.9rem}.fluxo .atual{background:var(--marca);color:var(--sobre);font-weight:700}.campos{align-items:end}.campos label{flex:1 1 150px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;border-bottom:1px solid var(--linha);padding:10px 8px;vertical-align:top}th,small,.info{color:var(--muted);font-size:.87rem}td input,td select{min-width:145px}.status{display:inline-block;border:1px solid var(--linha);border-radius:20px;font-size:.81rem;padding:2px 10px}.msg:not(:empty){padding:10px 14px;background:white;border-left:4px solid var(--marca);margin-top:12px}.erro{color:#9c2925}.fonte{max-width:420px;overflow-wrap:anywhere}.campo-modelo{border-top:1px solid var(--linha);padding:12px 0}.campo-modelo details{margin:8px 0}summary{cursor:pointer}details pre{white-space:pre-wrap;overflow-wrap:anywhere}.check{display:block}.check input{width:auto}button:disabled{opacity:.45;cursor:default}[hidden]{display:none!important}@media(max-width:660px){article,details.bloco{padding:12px}.fluxo{grid-template-columns:repeat(3,1fr)}th,td{padding:7px}.abas{gap:0}.abas button{padding:7px 9px}}
+</style><header><span>Gerenciamento por categoria · __REDE__</span><h1>Cadastro de produtos</h1></header>
+<main><nav class="abas" aria-label="Seções"><button data-nav="central">Fichas</button><button data-nav="entrada">Receber ficha</button><button data-nav="modelo">Padrão da empresa</button></nav><div id="msg" class="msg" role="status"></div><section id="pagina"></section></main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id),page=el("pagina");
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const etapas=["Ficha","Agente","Cadastro","Fiscal","GC","ERP"];
+let base,ficha,tela,rascunho=false,modelo;
+const opt=(v,t,atual)=>'<option value="'+esc(v)+'" '+(v===atual?'selected':'')+'>'+esc(t)+'</option>';
+function aviso(t,erro=false){el("msg").textContent=t;el("msg").classList.toggle("erro",erro);}
+async function api(url,data){
+ const r=await fetch(url,data===undefined?{}:{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
+ const v=await r.json();if(!r.ok)throw new Error(v.erro);return v;
+}
+function acao(fn){return async(...args)=>{try{await fn(...args);}catch(e){aviso(e.message,true);}};}
+function sair(){return !rascunho||window.confirm("Sair sem salvar as alterações?");}
+window.onbeforeunload=e=>{if(rascunho){e.preventDefault();e.returnValue="";}};
+function trilha(atual){return '<ol class="fluxo">'+etapas.map(v=>'<li class="'+(v===atual?'atual':'')+'">'+esc(v)+'</li>').join("")+'</ol>';}
+async function navegar(t,forcar=false){
+ if(!forcar&&!sair())return;
+ const nova=await api("/dados");base=nova;tela=t;rascunho=false;aviso("");
+ for(const b of document.querySelectorAll("[data-nav]"))b.classList.toggle("ativo",b.dataset.nav===t);
+ if(t==="central")central();if(t==="entrada")entrada();if(t==="modelo")padrao();
+}
+function central(){
+ page.innerHTML='<article><div class="topo"><h2>Fichas recebidas</h2><button class="primario" id="nova">Receber ficha</button></div>'+trilha("")+'<div class="campos"><label>Buscar fornecedor ou referência<input id="busca" type="search"></label><label>Fila<select id="fila">'+["Todas","Cadastro","Fiscal","GC","ERP"].map(v=>opt(v,v,"Todas")).join("")+'</select></label></div><div class="scroll"><table><thead><tr><th>Referência</th><th>Fornecedor</th><th>Fila atual</th><th></th></tr></thead><tbody id="linhas"></tbody></table></div></article>';
+ function filtrar(){const termo=el("busca").value.toLocaleLowerCase(),fila=el("fila").value;
+ const linhas=base.fichas.filter(f=>(fila==="Todas"||f.etapa===fila)&&(f.referencia+" "+f.fornecedor).toLocaleLowerCase().includes(termo));
+ el("linhas").innerHTML=linhas.map(f=>'<tr><td>'+esc(f.referencia)+'</td><td>'+esc(f.fornecedor)+'</td><td><span class="status">'+esc(f.etapa)+'</span></td><td><button data-ficha="'+f.id+'">Abrir</button></td></tr>').join("")||'<tr><td colspan="4">Nenhuma ficha neste recorte.</td></tr>';
+ for(const b of page.querySelectorAll("[data-ficha]"))b.onclick=acao(()=>abrir(b.dataset.ficha));}
+ el("busca").oninput=el("fila").onchange=filtrar;el("nova").onclick=acao(()=>navegar("entrada"));filtrar();
+}
+function entrada(){
+ page.innerHTML='<article><h2>Receber ficha do fornecedor</h2><p>Escolha o JSON preparado pelo assistente ou um CSV com cabeçalhos. Para PDF, Excel ou foto, entregue o original ao seu assistente e peça que prepare a ficha.</p><label>Arquivo<input id="arquivo" type="file" accept=".csv,.json"></label><div class="campos" id="metas" hidden><label>Fornecedor<input id="fornec"></label><label>Referência da ficha<input id="ref"></label></div><p class="info">O padrão vigente é '+esc(base.padrao.nome)+'. Campos de catálogo serão apresentados para vínculo.</p><button class="primario" id="receber">Preparar conferência</button></article>';
+ el("arquivo").onchange=()=>{el("metas").hidden=!/\.csv$/i.test(el("arquivo").files[0]?.name||"");};
+ el("receber").onclick=acao(async()=>{const f=el("arquivo").files[0];if(!f)throw new Error("Escolha o arquivo da ficha.");
+ const txt=await f.text();const data=/\.csv$/i.test(f.name)?{csv:txt,documento:f.name,fornecedor:el("fornec").value,referencia:el("ref").value}:JSON.parse(txt.replace(/^\uFEFF/,""));
+ const r=await api("/importar",data);await abrir(r.id);aviso("Ficha recebida. Confira os valores e os vínculos.");});
+}
+async function abrir(id){
+ ficha=await api("/fichas/"+id);tela="ficha";rascunho=false;aviso("");
+ for(const b of document.querySelectorAll("[data-nav]"))b.classList.toggle("ativo",b.dataset.nav==="central");
+ detalhe();
+}
+function detalhe(){
+ const f=ficha,final=f.etapa==="ERP",campos=f.padrao.campos;
+ function linha(c,i,j){const val=i.campos[c.saida],ativo=c.etapa===f.etapa,id='v-'+j+'-'+campos.indexOf(c);
+ let input=esc(val.valor||"—");
+ if(ativo){if(c.opcoes){input='<select id="'+id+'">'+opt("","Selecionar vínculo",val.valor)+c.opcoes.map(o=>opt(o.codigo,o.codigo+" · "+o.descricao,val.valor)).join("")+'</select>';
+ if(val.sugestao)input+='<small>Sugestão: '+esc(val.sugestao)+'</small>';}
+ else input='<input id="'+id+'" value="'+esc(val.valor)+'">';}
+ return '<tr><td>'+esc(c.saida)+(c.obrigatorio?' *':'')+'<br><small>'+esc(c.etapa)+'</small></td><td class="fonte">'+esc(val.evidencia||"Ausente na ficha")+'</td><td>'+input+'</td></tr>';}
+ page.innerHTML='<article><div class="topo"><h2>'+esc(f.referencia)+'</h2><button id="voltarLista">Todas as fichas</button></div><p>'+esc(f.fornecedor)+' · '+esc(f.documento)+'</p>'+trilha(f.etapa)+'<small>Padrão: '+esc(f.padrao.nome)+' · * obrigatório</small></article>'+f.itens.map((i,j)=>'<article><h3>Item '+(j+1)+'</h3><div class="scroll"><table><thead><tr><th>Campo de destino</th><th>Informação do fornecedor e origem</th><th>Valor para cadastro</th></tr></thead><tbody>'+campos.map(c=>linha(c,i,j)).join("")+'</tbody></table></div><details><summary>Ver todos os campos recebidos</summary><pre>'+esc(JSON.stringify(i.original,null,2))+'</pre></details></article>').join("")+'<div class="acoes">'+(final?'<a class="botao primario" download href="/fichas/'+f.id+'/exportar">Exportar CSV para ERP</a>':'<button id="salvar">Salvar rascunho</button>'+(f.etapa!=="Cadastro"?'<button id="recuar">Devolver à fila anterior</button>':'')+'<button id="avancar" class="primario">Concluir '+esc(f.etapa)+'</button>')+'</div><details class="bloco"><summary>Histórico da ficha</summary><ul>'+f.historico.map(h=>'<li>'+esc(h.etapa+" · "+h.acao+" · "+new Date(h.quando).toLocaleString("pt-BR"))+'</li>').join("")+'</ul></details>';
+ el("voltarLista").onclick=acao(()=>navegar("central"));
+ for(const c of page.querySelectorAll("input,select"))c.oninput=()=>rascunho=true;
+ async function enviar(operacao){const valores=f.itens.map((_,j)=>Object.fromEntries(campos.flatMap((c,k)=>c.etapa===f.etapa?[[c.saida,el("v-"+j+"-"+k).value]]:[])));
+ ficha=await api("/fichas/"+f.id,{acao:operacao,valores,versao:f.versao});rascunho=false;detalhe();aviso("Ficha salva. Fila atual: "+ficha.etapa+".");}
+ if(!final){el("salvar").onclick=acao(()=>enviar("salvar"));el("avancar").onclick=acao(()=>enviar("avancar"));if(el("recuar"))el("recuar").onclick=acao(()=>enviar("voltar"));}
+}
+function padrao(){
+ modelo=JSON.parse(JSON.stringify(base.padrao));
+ page.innerHTML='<article><h2>Padrão da empresa</h2><p>Defina as colunas na ordem do ERP e os códigos internos aceitos. As mudanças valem para as próximas fichas.</p><div class="campos"><label>Nome do padrão<input id="modeloNome" value="'+esc(modelo.nome)+'"></label><label>Separador do CSV<select id="sep">'+[[";","Ponto e vírgula"],[",","Vírgula"],["\t","Tabulação"]].map(([v,t])=>opt(v,t,modelo.separador)).join("")+'</select></label></div><div id="editor"></div><div class="acoes"><button id="mais">Adicionar coluna</button><button id="gravar" class="primario">Salvar padrão</button></div></article>';
+ function desenhar(){el("editor").innerHTML=modelo.campos.map((c,j)=>'<div class="campo-modelo"><div class="campos"><label>Coluna no ERP<input data-key="saida" value="'+esc(c.saida)+'"></label><label>Área que confere<select data-key="etapa">'+etapas.slice(2,5).map(v=>opt(v,v,c.etapa)).join("")+'</select></label><label>Obrigatório<select data-key="obrigatorio">'+opt("sim","Sim",c.obrigatorio?"sim":"nao")+opt("nao","Não",c.obrigatorio?"sim":"nao")+'</select></label></div><label>Nomes usados pelo fornecedor (um por linha)<textarea data-key="fontes" rows="2">'+esc((c.fontes||[]).join("\n"))+'</textarea></label><details><summary>Catálogo interno e formatação</summary><label>Opções, uma por linha: código | descrição | sinônimos separados por vírgula<textarea rows="3" data-key="opcoes">'+esc((c.opcoes||[]).map(o=>[o.codigo,o.descricao,(o.aliases||[]).join(",")].join(" | ")).join("\n"))+'</textarea></label><div class="campos"><label>Texto de saída<select data-key="formato">'+["texto","maiusculas","minusculas"].map(v=>opt(v,v,c.formato||"texto")).join("")+'</select></label><label>Quantidade exata de dígitos<input type="number" min="1" data-key="digitos" value="'+esc(c.digitos||"")+'"></label></div></details><div class="acoes"><button data-mover="-1" '+(j===0?'disabled':'')+'>Subir</button><button data-mover="1" '+(j===modelo.campos.length-1?'disabled':'')+'>Descer</button><button data-apagar>Remover coluna</button></div></div>').join("");
+ for(const [j,div] of [...el("editor").children].entries()){
+ for(const b of div.querySelectorAll("[data-mover]"))b.onclick=acao(()=>{ler();const k=j+Number(b.dataset.mover);[modelo.campos[j],modelo.campos[k]]=[modelo.campos[k],modelo.campos[j]];rascunho=true;desenhar();});
+ div.querySelector("[data-apagar]").onclick=acao(()=>{ler();modelo.campos.splice(j,1);rascunho=true;desenhar();});}}
+ function ler(){modelo.nome=el("modeloNome").value.trim();modelo.separador=el("sep").value;
+ modelo.campos=[...el("editor").children].map(div=>{const val=k=>div.querySelector('[data-key="'+k+'"]').value.trim();
+ const c={saida:val("saida"),etapa:val("etapa"),fontes:val("fontes").split("\n").map(x=>x.trim()).filter(Boolean),formato:val("formato"),obrigatorio:val("obrigatorio")==="sim"};
+ if(val("digitos"))c.digitos=Number(val("digitos"));
+ if(val("opcoes"))c.opcoes=val("opcoes").split("\n").filter(s=>s.trim()).map(s=>{const [codigo,descricao,apelidos=""]=s.split("|").map(x=>x.trim());return {codigo,descricao,aliases:apelidos.split(",").map(x=>x.trim()).filter(Boolean)};});return c;});}
+ page.oninput=()=>{if(tela==="modelo")rascunho=true;};desenhar();
+ el("mais").onclick=acao(()=>{ler();modelo.campos.push({saida:"",etapa:"Cadastro",obrigatorio:false,fontes:[]});rascunho=true;desenhar();});
+ el("gravar").onclick=acao(async()=>{ler();await api("/padrao",modelo);rascunho=false;await navegar("central",true);aviso("Padrão salvo para as próximas fichas.");});
+}
+for(const b of document.querySelectorAll("[data-nav]"))b.onclick=acao(()=>navegar(b.dataset.nav));
+acao(()=>navegar("central"))();
+</script></html>

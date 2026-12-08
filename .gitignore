@@ -1,0 +1,17 @@
+.DS_Store
+/meu-agente/
+.env
+.env.*
+*.sqlite
+*.sqlite-*
+*.db
+*.xlsx
+*.xls
+*.csv
+*.tsv
+__pycache__/
+.venv/
+/identidades_locais/
+/.*-attachments/
+/artefatos/local/
+/agente_*/local/

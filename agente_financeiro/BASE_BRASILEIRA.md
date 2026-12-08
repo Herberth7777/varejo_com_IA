@@ -1,0 +1,16 @@
+# Base brasileira de trabalho
+
+## Implementação de referência no GitHub
+
+A localização brasileira da OCA organiza documento fiscal, operação, conta contábil e lançamento em modelos relacionados. Consulte a revisão 4a5a2f3 do ramo 16.0 para reproduzir a referência usada aqui. O especialista aproveita o vínculo documento → partida → conta e o mapeamento do plano local. A rotina de demonstração roda em Python padrão. [Documentos e lançamentos](https://github.com/OCA/l10n-brazil/tree/4a5a2f3d8bfbe2aad47951dee29cc1b874035a6f/l10n_br_account/models) · [Plano de contas de referência](https://github.com/OCA/l10n-brazil/tree/4a5a2f3d8bfbe2aad47951dee29cc1b874035a6f/l10n_br_coa_generic/data) · [Operações, classificações e documentos fiscais](https://github.com/OCA/l10n-brazil/tree/4a5a2f3d8bfbe2aad47951dee29cc1b874035a6f/l10n_br_fiscal/models)
+
+## Escolha a norma para o caso concreto
+
+| Pergunta | Como fundamentar o trabalho |
+|---|---|
+| Como registrar e documentar o fato? | Consulte a ITG 2000 (R1) e a norma de mensuração aplicável. Relacione competência, histórico, documento de suporte, conta de débito, conta de crédito e valor. [CFC · normas específicas](https://cfc.org.br/tecnica/normas-brasileiras-de-contabilidade/normas-especificas/) |
+| Qual conjunto de demonstrações preparar? | Verifique porte, características da entidade e norma aplicável com o contador. Consulte as NBC TG 1001 e 1002 e a ITG 1000 quando aplicáveis. Para outros enquadramentos, consulte o catálogo do CFC. [CFC · normas para PMEs](https://cfc.org.br/tecnica/normas-brasileiras-de-contabilidade/normas-simplificadas-para-pmes/) · [Normas brasileiras](https://cfc.org.br/tecnica/normas-brasileiras-de-contabilidade/) |
+| Quais livros e obrigações conferir? | Para o ano e situação da pessoa jurídica, confirme obrigatoriedade, dispensas, períodos especiais, leiaute e prazo. Ligue a ECD ao diário, razão e saldos. Ligue a ECF à apuração fiscal aplicável e às recuperações pertinentes. [Receita Federal · ECD](https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/perguntas-frequentes/sped/ecd/ecd) · [Receita Federal · ECF](https://www.gov.br/receitafederal/pt-br/canais_atendimento/fale-conosco/sped/ecf) |
+| Quais regras tributárias afetam a compra ou a venda? | Identifique regime, operação, mercadoria, origem, destino, data do fato e créditos pretendidos. Consulte Receita Federal, SEFAZ da UF e legislação municipal para serviços. Para IBS/CBS, confirme leiaute, ato e datas por documento e ambiente. [Receita Federal · cronograma por documento](https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/orientacoes-da-reforma-tributaria/cronograma) |
+
+Na pasta privada, mantenha uma ficha por regra com pergunta, empresa/filial, operação, período, dispositivo, autoridade, URL oficial, data de consulta, início e fim de vigência, exceções, conclusão e responsável pela revisão. Se a fonte ou o enquadramento estiver pendente, apresente as verificações que faltam. Na atualização mensal, confira versões e alterações aplicáveis ao período, inclusive quando o fechamento for retroativo. Parâmetros encontrados em sistemas e repositórios exigem validação na fonte oficial.

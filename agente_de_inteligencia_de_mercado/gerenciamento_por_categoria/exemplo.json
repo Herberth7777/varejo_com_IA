@@ -1,0 +1,4 @@
+{"recorte":"Loja Exemplo · abril fictício · estoque médio a custo no mês","itens":[
+{"loja":"Loja Exemplo","sku":"Massa A","categoria":"Massas","venda":320,"cmv":240,"estoque_medio_custo":100},
+{"loja":"Loja Exemplo","sku":"Massa B","categoria":"Massas","venda":180,"cmv":100,"estoque_medio_custo":100},
+{"loja":"Loja Exemplo","sku":"Molho A","categoria":"Molhos","venda":250,"cmv":150,"estoque_medio_custo":null}]}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Inteligência de mercado</title>
+<style>
+:root{--ink:#193932;--green:#155e49;--mist:#f4f5ee;--line:#d7e0d8;font:16px/1.5 "DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--mist)}*{box-sizing:border-box}body{margin:0}header{background:#163f35;color:white;padding:30px max(5vw,18px)}h1{font-size:clamp(2rem,4.2vw,3.5rem);letter-spacing:-.05em;line-height:1.05;margin:16px 0 6px}h2{font-size:1.24rem;margin:0 0 12px}main{max-width:1420px;margin:auto;padding:20px clamp(14px,4vw,50px)}article{background:white;border:1px solid var(--line);border-radius:12px;padding:19px;margin:14px 0}.rolar{overflow:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:9px;border-bottom:1px solid #dce4dc;white-space:nowrap}th,small,label{font-size:.85rem;color:#4b6257}header small{color:#cae8d3}label{display:block;font-weight:600}select,input,button{display:block;font:inherit;border:1px solid #adc4b4;background:white;color:var(--ink);border-radius:6px;padding:6px 8px;max-width:100%;min-width:0}button{cursor:pointer;display:inline-block}.toolbar{display:flex;align-items:end;gap:14px;flex-wrap:wrap}.toolbar select{max-width:min(75vw,600px)}p{margin:9px 0}.note{white-space:pre-wrap}.shelf{height:62px;display:flex;border-bottom:6px solid #386146;background:#edf2e8;overflow:hidden}.shelf span{border:1px solid white;background:#b7dec1;padding:7px 2px;overflow:hidden;text-align:center;align-content:center}.shelf span:nth-child(even){background:#b9d9db}.big{font-size:1.25rem;font-weight:600}#status{color:#496251}.bars p{display:grid;grid-template-columns:minmax(80px,200px) minmax(70px,1fr) auto;align-items:center;gap:8px}.bars i{display:block;height:12px;background:#339675;border-radius:2px}.bars .neg{background:#aa654a}.help{font-size:.87rem;color:#50685b}
+</style><header><small id="rede"></small><h1 id="titulo"></h1><div id="recorte"></div></header>
+<main><div class="toolbar"><label>Revisão da análise<select id="versao"></select></label><label>Buscar nas tabelas<input id="busca" type="search" placeholder="SKU, loja, categoria…"></label></div>
+<article id="leitura" hidden><h2>Parecer do especialista</h2><p id="parecer" class="note"></p></article><article id="ferramenta"></article><div id="tabelas"></div></main>
+<script type="application/json" id="base">__PLATAFORMA__</script>
+<script>
+"use strict";
+const base=JSON.parse(document.getElementById("base").textContent),el=id=>document.getElementById(id);
+const nomes={analise_de_dados:"Análise de dados",gerenciamento_por_categoria:"Gerenciamento por categoria",planograma:"Planograma",pricing:"Pricing"};
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const moeda=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const num=n=>n.toLocaleString("pt-BR",{maximumFractionDigits:2});
+const valor=t=>Number(String(t).replace(/[^0-9,-]/g,"").replace(",","."));
+const atual=()=>base.versoes[Number(el("versao").value)];
+el("titulo").textContent=nomes[base.frente];document.title=nomes[base.frente]+" · "+base.rede;el("rede").textContent=base.rede;
+base.versoes.forEach((r,i)=>el("versao").add(new Option(r.recorte+" · "+r.criado+" UTC",String(i))));
+function tabelas(){
+ const s=el("busca").value.trim().toLocaleLowerCase("pt-BR");
+ el("tabelas").innerHTML=atual().tabelas.map(t=>{
+ const linhas=t.linhas.filter(r=>r.some(v=>String(v).toLocaleLowerCase("pt-BR").includes(s)));
+ return '<article><h2>'+esc(t.titulo)+'</h2><div class="rolar"><table><thead><tr>'+t.colunas.map(c=>'<th>'+esc(c)+'</th>').join("")+'</tr></thead><tbody>'+linhas.map(row=>'<tr>'+row.map(c=>'<td>'+esc(c)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>'+(!linhas.length?'<small>Sem registros neste recorte.</small>':'')+'</article>';}).join("");
+}
+function simular(){
+ const i=atual().ficha[Number(el("sku").value)],p=el("preco").valueAsNumber,e=el("beta").valueAsNumber;
+ if(!(p>0)||!Number.isFinite(e)){el("resultado").textContent="Informe o preço e a elasticidade do cenário.";return;}
+ const margem=p*(1-i.taxa_variavel)-i.custo_variavel_unitario;
+ const q=i.unidades_base*(p/i.preco_atual)**e;
+ const antes=i.unidades_base*(i.preco_atual*(1-i.taxa_variavel)-i.custo_variavel_unitario);
+ const piso=Math.ceil((i.custo_variavel_unitario/(1-i.taxa_variavel-i.margem_minima))*100-1e-9)/100;
+ el("resultado").textContent="Volume simulado: "+num(q)+" un. · Variação de contribuição: "+moeda(q*margem-antes)+" · Piso: "+moeda(piso)+(p<piso?" · Preço abaixo do piso":"");
+}
+function ferramenta(){
+ const v=atual(),area=el("ferramenta");
+ if(base.frente==="pricing"){
+ if(!v.ficha.length){area.innerHTML="<h2>Testar um preço</h2><p>Para simular volume, contribuição e piso juntos, informe custo variável, taxa, margem mínima e volume-base de pelo menos um SKU.</p>";return;}
+ area.innerHTML='<h2>Testar um preço</h2><div class="toolbar"><label>Loja e SKU<select id="sku"></select></label><label>Preço em R$<input id="preco" type="number" min=".01" step=".01"></label><label>Elasticidade hipotética<input id="beta" type="number" step=".1" placeholder="Ex.: -1,5"></label></div><p id="resultado" class="big"></p><small>O cenário usa o custo e o volume desta revisão e conserva as demais condições.</small>';
+ v.ficha.forEach((i,k)=>el("sku").add(new Option(i.loja+" · "+i.sku,String(k))));
+ const reset=()=>{el("preco").value=v.ficha[Number(el("sku").value)].preco_atual;simular();};el("sku").onchange=reset;el("preco").oninput=el("beta").oninput=simular;reset();
+ }else if(base.frente==="planograma"){
+ area.innerHTML="<h2>Mapa da exposição</h2>"+v.tabelas[0].linhas.map(([id,width])=>"<p>"+esc(id)+" · "+esc(width)+" mm</p><div class='shelf'>"+v.tabelas[1].linhas.filter(r=>r[0]===id).map(r=>'<span title="'+esc(r[1]+" · "+r[4]+" frentes")+'" style="width:'+((r[3]-r[2])/width*100)+'%">'+esc(r[1])+'</span>').join("")+"</div>").join("");
+ }else{
+ const cat=base.frente==="gerenciamento_por_categoria";
+ const data=cat?v.tabelas[0].linhas.map(r=>[r[0],r[3]]):v.tabelas[1].linhas.map(r=>[r[0]+" · "+r[1],r[2]]);
+ data.sort((a,b)=>Math.abs(valor(b[1]))-Math.abs(valor(a[1])));
+ const top=data.slice(0,10),max=Math.max(1,...top.map(x=>Math.abs(valor(x[1]))));
+ area.innerHTML='<h2>'+(cat?"Margem bruta por categoria":"Maiores variações de receita")+'</h2><div class="bars">'+top.map(([k,v])=>'<p><span>'+esc(k)+'</span><i class="'+(valor(v)<0?'neg':'')+'" style="width:'+Math.abs(valor(v))/max*100+'%"></i><b>'+esc(v)+'</b></p>').join("")+"</div>";
+ }
+}
+function abrir(){const v=atual();el("recorte").textContent=v.recorte;el("leitura").hidden=!v.leitura;el("parecer").textContent=v.leitura;ferramenta();tabelas();}
+el("versao").onchange=abrir;el("busca").oninput=tabelas;abrir();
+</script></html>

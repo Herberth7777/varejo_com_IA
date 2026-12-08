@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Varejo com IA · Horizon Insights</title>
+<meta name="description" content="Escolha sua área no varejo, copie um pedido e use os exemplos com a IA de sua preferência.">
+<link rel="icon" href="imagens/horizon-insights.png"><link rel="stylesheet" href="estilo.css"><script src="guia.js" defer></script>
+</head>
+<body><a class="pular" href="#areas">Ir para as áreas</a>
+<header><nav><a class="assinatura" href="https://www.horizonsinsights.com/"><img src="imagens/horizon-insights.png" alt="Horizon Insights" width="84" height="84"></a><div><a href="#areas">Especialistas</a><a href="https://github.com/Herberth7777/varejo_com_IA">GitHub ↗</a></div></nav></header>
+<main>
+<section class="abertura"><div><a class="marca" href="https://www.horizonsinsights.com/">Horizon Insights ↗</a><h1>Varejo <em>com IA.</em></h1>
+<p>Da abertura da loja ao fechamento do caixa. Encontre um especialista, copie um pedido e experimente com <strong>qualquer IA</strong>.</p>
+<div class="entrada"><a class="principal" href="https://github.com/Herberth7777/varejo_com_IA/blob/main/criando_seu_primeiro_agente_de_ia/README.md">Criar meu primeiro assistente <span>↗</span></a><a href="#areas">Escolher minha área ↓</a></div></div>
+<aside><a class="mostra" href="demos/caixa.html"><img src="imagens/caixa.webp" alt="Prévia do gráfico do fluxo de caixa fictício"><span>Experimentar o painel de caixa <b>→</b></span></a></aside></section>
+<section class="como"><h2>Como usar</h2><div><strong>Abra o especialista.</strong> Escolha a área da sua próxima tarefa.</div><div><strong>Leve o pedido à sua IA.</strong> Abra a pasta ou cole as instruções na conversa.</div><div><strong>Comece pelo exemplo.</strong> Depois, use a base da sua rede.</div></section>
+<section id="areas"><div class="topo"><h2>Especialistas por área</h2><label id="busca-label" hidden>Buscar por tarefa ou área<input id="busca" type="search" placeholder="Ex.: caixa, oferta, padaria"></label></div>
+<div id="filtros" class="filtros" hidden><button type="button" aria-pressed="true">Todas</button><button type="button" aria-pressed="false">Rotina de loja</button><button type="button" aria-pressed="false">Operação comercial</button><button type="button" aria-pressed="false">Gestão da rede</button></div>
+<p id="resultado" role="status" hidden></p><div class="grade"><article class="area" data-grupo="Rotina de loja">
+<img src="imagens/agenda.webp" alt="Agenda de quinta com uma janela entre a reunião e o treinamento." width="750" height="383" loading="lazy">
+<div class="conteudo"><small>Rotina de loja</small><h3>Assistente pessoal</h3>
+<p class="pedido">Encontre meia hora livre na agenda de quinta e prepare um e-mail para a Bia. Quero revisar antes de enviar.</p>
+<div class="acoes"><a class="especialista" href="https://github.com/Herberth7777/varejo_com_IA/blob/main/criando_seu_primeiro_agente_de_ia/README.md">Abrir especialista <span aria-hidden="true">↗</span></a><button type="button" class="copiar" hidden>Copiar pedido</button></div>
+</div></article>
+<article class="area" data-grupo="Operação comercial">
+<img src="imagens/compras.webp" alt="Painel de indicadores de compras da demonstração de FLV." width="750" height="383" loading="lazy">
+<div class="conteudo"><small>Operação comercial</small><h3>Compras por departamento</h3>
+<p class="pedido">Sou comprador de FLV. Compare venda e perda de banana e tomate e mostre o que conferir na próxima entrega.</p>
+<div class="acoes"><a class="especialista" href="https://github.com/Herberth7777/varejo_com_IA/blob/main/agente_assistente_de_departamento/AGENTS.md">Abrir especialista <span aria-hidden="true">↗</span></a><button type="button" class="copiar" hidden>Copiar pedido</button></div>
+<details><summary>Escolher entre 16 departamentos</summary><ul><li><a href="https://github.com/Herberth7777/varejo_com_IA/blob/main/agente_assistente_de_departamento/acougue/SKILL.md">Açougue</a><span>Quais cortes geram margem suficiente para sustentar a compra da peça?</span></li>
+<li><a href="https://github.com/Herberth7777/varejo_com_IA/blob/main/agente_assistente_de_departamento/bazar/SKILL.md">Bazar</a><span>Quais utilidades ocupam espaço sem remunerar o estoque?</span></li>
+<li><a href="https://github.com/Herberth7777/varejo_com_IA/blob/main/agente_assistente_de_departamento/bebidas/SKILL.md">Bebidas</a><span>O crescimento veio de mais litros vendidos ou da troca de embalagens?</span></li>
+<li><a href="https://github.com/Herberth7777/varejo_com_IA/blob/main/agente_assistente_de_departamento/congelados/SKILL.md">Congelados</a><span>Que famílias justificam o espaço disponível nos freezers?</span></li>
+<li><a href="https://github.com/Herberth7777/varejo_com_IA/blob/main/agente_assistente_de_departamento/emporio/SKILL.md">Empório</a><span>Quais itens de diferenciação sustentam margem sem imobilizar a compra?</span></li>
+<li><a href="https://github.com/Herberth7777/varejo_com_IA/blob/main/agente_assistente_de_departamento/flv/SKILL.md">FLV</a><span>Onde reduzir quebra sem deixar a banca vazia?</span></li>
+<li><a href="https://github.com/Herberth7777/varejo_com_IA/blob/main/agente_assistente_de_departamento/frios/SKILL.md">Frios</a><span>O fracionamento melhora a margem depois das sobras de balcão?</span></li>
+<li><a href="https://github.com/Herberth7777/varejo_com_IA/blob/main/agente_assistente_de_departamento/limpeza/SKILL.md">Limpeza</a><span>O cliente está comprando mais produto ou migrando para concentrados?</span></li>
+<li><a href="https://github.com/Herberth7777/varejo_com_IA/blob/main/agente_assistente_de_departamento/mercearia-doce/SKILL.md">Mercearia doce</a><span>A promoção ampliou a venda da família ou deslocou vendas de outro formato?</span></li>
+<li><a href="https://github.com/Herberth7777/varejo_com_IA/blob/main/agente_assistente_de_departamento/mercearia-salgada/SKILL.md">Mercearia salgada</a><span>A margem mudou por preço, tamanho do pacote ou volume dos básicos?</span></li>
+<li><a href="https://github.com/Herberth7777/varejo_com_IA/blob/main/agente_assistente_de_departamento/padaria/SKILL.md">Padaria</a><span>Qual fornada precisa mudar de tamanho ou horário?</span></li>
+<li><a href="https://github.com/Herberth7777/varejo_com_IA/blob/main/agente_assistente_de_departamento/peixes/SKILL.md">Peixes</a><span>Quanto custa o quilo vendável de cada espécie e apresentação?</span></li>
+<li><a href="https://github.com/Herberth7777/varejo_com_IA/blob/main/agente_assistente_de_departamento/perfumaria/SKILL.md">Perfumaria</a><span>Qual benefício ou linha explica a mudança nas vendas de cuidados pessoais?</span></li>
+<li><a href="https://github.com/Herberth7777/varejo_com_IA/blob/main/agente_assistente_de_departamento/pet-shop/SKILL.md">Pet shop</a><span>Há disponibilidade das rações recorrentes e espaço rentável para sachês e petiscos?</span></li>
+<li><a href="https://github.com/Herberth7777/varejo_com_IA/blob/main/agente_assistente_de_departamento/rotisseria/SKILL.md">Rotisseria</a><span>Qual prato e turno precisam de ajuste na próxima produção?</span></li>
+<li><a href="https://github.com/Herberth7777/varejo_com_IA/blob/main/agente_assistente_de_departamento/saudaveis/SKILL.md">Saudáveis</a><span>Quais necessidades de compra têm variedade suficiente e boa disponibilidade?</span></li></ul></details></div></article>
+<article class="area" data-grupo="Operação comercial">
+<img src="imagens/mercado.webp" alt="Esquema de exposição de café na gôndola." width="750" height="383" loading="lazy">
+<div class="conteudo"><small>Operação comercial</small><h3>Inteligência de mercado</h3>
+<p class="pedido">Com o exemplo de café, desenhe a gôndola e mostre qual SKU pode faltar antes da reposição.</p>
+<div class="acoes"><a class="especialista" href="https://github.com/Herberth7777/varejo_com_IA/blob/main/agente_de_inteligencia_de_mercado/AGENTS.md">Abrir especialista <span aria-hidden="true">↗</span></a><button type="button" class="copiar" hidden>Copiar pedido</button></div>
+<details><summary>Escolher uma especialidade</summary><ul><li><a href="https://github.com/Herberth7777/varejo_com_IA/blob/main/agente_de_inteligencia_de_mercado/analise_de_dados/AGENTS.md">Análise de dados</a><span>Quanto da variação de vendas veio de preço e quanto veio de volume?</span></li>
+<li><a href="https://github.com/Herberth7777/varejo_com_IA/blob/main/agente_de_inteligencia_de_mercado/gerenciamento_por_categoria/AGENTS.md">Gerenciamento por categoria</a><span>Quais produtos concentram margem e quais consomem mais estoque?</span></li>
+<li><a href="https://github.com/Herberth7777/varejo_com_IA/blob/main/agente_de_inteligencia_de_mercado/planograma/AGENTS.md">Planograma</a><span>Quantas frentes de café cabem na prateleira de 600 mm?</span></li>
+<li><a href="https://github.com/Herberth7777/varejo_com_IA/blob/main/agente_de_inteligencia_de_mercado/pricing/AGENTS.md">Pricing</a><span>Com esse custo e o preço do concorrente, quanto preciso vender para a promoção se pagar?</span></li>
+<li><a href="https://github.com/Herberth7777/varejo_com_IA/blob/main/agente_de_inteligencia_de_mercado/gerenciamento_por_categoria/plataforma_de_cadastro/AGENTS.md">Cadastro de produtos</a><span>Leia a ficha do fornecedor e sinalize os campos que preciso vincular ao meu ERP.</span></li></ul></details></div></article>
+<article class="area" data-grupo="Operação comercial">
+<img src="imagens/marketing.webp" alt="Prova de oferta de café em pacote de 500 g." width="750" height="383" loading="lazy">
+<div class="conteudo"><small>Operação comercial</small><h3>Marketing</h3>
+<p class="pedido">Monte a lâmina de café por loja. Qual oferta já pode ir para a arte e qual preço ainda precisa de conferência?</p>
+<div class="acoes"><a class="especialista" href="https://github.com/Herberth7777/varejo_com_IA/blob/main/agente_de_marketing/AGENTS.md">Abrir especialista <span aria-hidden="true">↗</span></a><button type="button" class="copiar" hidden>Copiar pedido</button></div>
+</div></article>
+<article class="area" data-grupo="Operação comercial">
+<img src="imagens/trade.webp" alt="Registro de comprovação de duas pontas de gôndola." width="750" height="383" loading="lazy">
+<div class="conteudo"><small>Operação comercial</small><h3>Trade Marketing</h3>
+<p class="pedido">Confira os pontos negociados. Quais lojas já têm foto aceita e onde o prazo venceu?</p>
+<div class="acoes"><a class="especialista" href="https://github.com/Herberth7777/varejo_com_IA/blob/main/agente_de_trade_marketing/AGENTS.md">Abrir especialista <span aria-hidden="true">↗</span></a><button type="button" class="copiar" hidden>Copiar pedido</button></div>
+</div></article>
+<article class="area" data-grupo="Gestão da rede">
+<img src="imagens/caixa.webp" alt="Curva de caixa de 28 dias da demonstração da rede." width="750" height="383" loading="lazy">
+<div class="conteudo"><small>Gestão da rede</small><h3>Controladoria</h3>
+<p class="pedido">Projete o caixa das próximas quatro semanas. Em que dia o saldo fica negativo e quais pagamentos explicam a queda?</p>
+<div class="acoes"><a class="especialista" href="https://github.com/Herberth7777/varejo_com_IA/blob/main/agente_de_controladoria/AGENTS.md">Abrir especialista <span aria-hidden="true">↗</span></a><button type="button" class="copiar" hidden>Copiar pedido</button></div>
+</div></article>
+<article class="area" data-grupo="Gestão da rede">
+<img src="imagens/financeiro.webp" alt="Conferência entre o razão de fornecedores e as duas parcelas." width="750" height="383" loading="lazy">
+<div class="conteudo"><small>Gestão da rede</small><h3>Financeiro e contabilidade</h3>
+<p class="pedido">Compare o crédito de R$ 1.000 no razão com as parcelas de R$ 600 e R$ 350. Quanto falta conciliar?</p>
+<div class="acoes"><a class="especialista" href="https://github.com/Herberth7777/varejo_com_IA/blob/main/agente_financeiro/AGENTS.md">Abrir especialista <span aria-hidden="true">↗</span></a><button type="button" class="copiar" hidden>Copiar pedido</button></div>
+</div></article>
+<article class="area" data-grupo="Gestão da rede">
+<img src="imagens/fiscal.webp" alt="Ficha de conferência de uma NF-e com evidência pendente." width="750" height="383" loading="lazy">
+<div class="conteudo"><small>Gestão da rede</small><h3>Fiscal</h3>
+<p class="pedido">Confira a nota fictícia com o ERP. Mostre quais evidências faltam antes de encaminhar a compra ao Financeiro.</p>
+<div class="acoes"><a class="especialista" href="https://github.com/Herberth7777/varejo_com_IA/blob/main/agente_fiscal/AGENTS.md">Abrir especialista <span aria-hidden="true">↗</span></a><button type="button" class="copiar" hidden>Copiar pedido</button></div>
+</div></article>
+<article class="area" data-grupo="Gestão da rede">
+<img src="imagens/juridico.webp" alt="Consulta a textos sobre jornada, repouso e comércio." width="750" height="383" loading="lazy">
+<div class="conteudo"><small>Gestão da rede</small><h3>Jurídico</h3>
+<p class="pedido">Minha loja quer abrir no feriado. Que informações de município, categoria e convenção você precisa para analisar o caso?</p>
+<div class="acoes"><a class="especialista" href="https://github.com/Herberth7777/varejo_com_IA/blob/main/agente_juridico/AGENTS.md">Abrir especialista <span aria-hidden="true">↗</span></a><button type="button" class="copiar" hidden>Copiar pedido</button></div>
+</div></article>
+<article class="area" data-grupo="Rotina de loja">
+<img src="imagens/artefatos.webp" alt="Checklist de abertura da loja com uma ação de Compras." width="750" height="383" loading="lazy">
+<div class="conteudo"><small>Rotina de loja</small><h3>Criação de artefatos</h3>
+<p class="pedido">Transforme as pendências da abertura em um checklist com responsável, prazo e forma de conferir.</p>
+<div class="acoes"><a class="especialista" href="https://github.com/Herberth7777/varejo_com_IA/blob/main/artefatos/AGENTS.md">Abrir especialista <span aria-hidden="true">↗</span></a><button type="button" class="copiar" hidden>Copiar pedido</button></div>
+</div></article></div><p id="vazio" hidden>Nenhum especialista encontrado. Tente outra tarefa ou selecione Todas.</p>
+<div id="aviso" class="sr" role="status"></div></section>
+<section class="proximos"><h2>Experimente com dados fictícios</h2><p>Compare vendas, acompanhe perdas ou selecione um dia da projeção de caixa para ver os movimentos previstos.</p><div><a href="demos/flv.html">Abrir painel de FLV →</a><a href="demos/caixa.html">Abrir fluxo de caixa →</a></div></section>
+</main><footer><a href="https://www.horizonsinsights.com/">Horizon Insights ↗</a><a href="https://github.com/Herberth7777/varejo_com_IA/blob/main/AGENTS.md">Roteiro mestre</a><a href="https://github.com/Herberth7777/varejo_com_IA">Repositório ↗</a></footer>
+</body></html>

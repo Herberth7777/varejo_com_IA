@@ -1,0 +1,7 @@
+{
+  "recorte":"Loja Exemplo · arroz de 1 kg · cenário semanal",
+  "data_corte":"2026-10-15","validade_cotacao_dias":7,
+  "itens":[{"loja":"Loja Exemplo","sku":"AR1","ean":"FICTICIO-AR1","praca":"Praça Exemplo","condicao":"regular","preco_atual":10,"custo_variavel_unitario":6,"taxa_variavel":0.1,"margem_minima":0.2,"unidades_base":100,"precos_candidatos":[8,9,10,11],"elasticidades_hipoteticas":[-1,-2],
+    "cotacoes":[{"data":"2026-10-14","origem":"concorrente","disponivel":true,"concorrente":"Mercado A fictício","ean":"FICTICIO-AR1","praca":"Praça Exemplo","condicao":"regular","preco":9.5},{"data":"2026-10-15","origem":"propria","disponivel":true,"preco":10}],
+    "pilotos":[{"par":"Par A fictício","p0":10,"p1":9,"q0":100,"q1":115,"controle_q0":100,"controle_q1":102},{"par":"Par B fictício","p0":10,"p1":9.5,"q0":100,"q1":108,"controle_q0":100,"controle_q1":101}]
+  }]}

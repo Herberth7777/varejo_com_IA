@@ -1,0 +1,310 @@
+{
+  "corte": "2026-12-08",
+  "escopo": "Rede fictícia · matriz e duas lojas",
+  "piso": 30000,
+  "cobertura": "Posição fictícia na abertura de 8/dez. Bancos, fornecedores, folha, impostos, agenda de cartões e estimativas de vendas futuras. Um recebível vencido ainda aguarda nova data.",
+  "resultado_inicio": "2026-11-01",
+  "resultado_fim": "2026-11-30",
+  "base_inicio": "2025-11-01",
+  "base_fim": "2025-11-30",
+  "contas": [
+    {
+      "conta": "Conta operação",
+      "saldo": 76000,
+      "razao": 75900,
+      "data": "2026-12-08",
+      "origem": "Extrato fictício A e razão na abertura"
+    },
+    {
+      "conta": "Conta arrecadação",
+      "saldo": 24000,
+      "razao": 24000,
+      "data": "2026-12-08",
+      "origem": "Extrato fictício B e razão na abertura"
+    }
+  ],
+  "titulos": [
+    {
+      "id": "F01",
+      "tipo": "saida",
+      "grupo": "fornecedor",
+      "parte": "Distribuidora A",
+      "valor": 30000,
+      "baixado": 12000,
+      "vencimento": "2026-11-26",
+      "previsao": "2026-12-09",
+      "certeza": "documentado",
+      "origem": "Relatório fictício · F01"
+    },
+    {
+      "id": "F02",
+      "tipo": "saida",
+      "grupo": "fornecedor",
+      "parte": "Indústria B",
+      "valor": 16500,
+      "baixado": 0,
+      "vencimento": "2026-10-31",
+      "previsao": "2026-12-11",
+      "certeza": "documentado",
+      "origem": "Relatório fictício · F02"
+    },
+    {
+      "id": "F03",
+      "tipo": "saida",
+      "grupo": "fornecedor",
+      "parte": "Distribuidora A",
+      "valor": 85400,
+      "baixado": 0,
+      "vencimento": "2026-12-14",
+      "previsao": "2026-12-14",
+      "certeza": "documentado",
+      "origem": "Relatório fictício · F03"
+    },
+    {
+      "id": "F04",
+      "tipo": "saida",
+      "grupo": "folha",
+      "parte": "Folha da rede",
+      "valor": 48000,
+      "baixado": 0,
+      "vencimento": "2026-12-18",
+      "previsao": "2026-12-18",
+      "certeza": "documentado",
+      "origem": "Relatório fictício · F04"
+    },
+    {
+      "id": "F05",
+      "tipo": "saida",
+      "grupo": "tributos",
+      "parte": "Tributos do período",
+      "valor": 22000,
+      "baixado": 0,
+      "vencimento": "2026-12-22",
+      "previsao": "2026-12-22",
+      "certeza": "documentado",
+      "origem": "Relatório fictício · F05"
+    },
+    {
+      "id": "F06",
+      "tipo": "saida",
+      "grupo": "fornecedor",
+      "parte": "Indústria C",
+      "valor": 42000,
+      "baixado": 0,
+      "vencimento": "2026-12-28",
+      "previsao": "2026-12-28",
+      "certeza": "documentado",
+      "origem": "Relatório fictício · F06"
+    },
+    {
+      "id": "F07",
+      "tipo": "saida",
+      "grupo": "fornecedor",
+      "parte": "Indústria C",
+      "valor": 9000,
+      "baixado": 9000,
+      "vencimento": "2026-11-29",
+      "previsao": null,
+      "certeza": "documentado",
+      "origem": "Relatório fictício · F07"
+    },
+    {
+      "id": "R01",
+      "tipo": "entrada",
+      "grupo": "convenio",
+      "parte": "Convênio A",
+      "valor": 12500,
+      "baixado": 0,
+      "vencimento": "2026-12-04",
+      "previsao": null,
+      "certeza": "documentado",
+      "origem": "Relatório fictício · R01"
+    },
+    {
+      "id": "C0",
+      "tipo": "entrada",
+      "grupo": "cartoes",
+      "parte": "Agenda de cartões",
+      "valor": 12500,
+      "baixado": 0,
+      "vencimento": "2026-12-09",
+      "previsao": "2026-12-09",
+      "certeza": "documentado",
+      "origem": "Relatório fictício · C0"
+    },
+    {
+      "id": "V0",
+      "tipo": "entrada",
+      "grupo": "vendas futuras",
+      "parte": "Recebimentos previstos",
+      "valor": 23500,
+      "baixado": 0,
+      "vencimento": null,
+      "previsao": "2026-12-12",
+      "certeza": "estimado",
+      "origem": "Relatório fictício · V0"
+    },
+    {
+      "id": "C1",
+      "tipo": "entrada",
+      "grupo": "cartoes",
+      "parte": "Agenda de cartões",
+      "valor": 12500,
+      "baixado": 0,
+      "vencimento": "2026-12-16",
+      "previsao": "2026-12-16",
+      "certeza": "documentado",
+      "origem": "Relatório fictício · C1"
+    },
+    {
+      "id": "V1",
+      "tipo": "entrada",
+      "grupo": "vendas futuras",
+      "parte": "Recebimentos previstos",
+      "valor": 23500,
+      "baixado": 0,
+      "vencimento": null,
+      "previsao": "2026-12-19",
+      "certeza": "estimado",
+      "origem": "Relatório fictício · V1"
+    },
+    {
+      "id": "C2",
+      "tipo": "entrada",
+      "grupo": "cartoes",
+      "parte": "Agenda de cartões",
+      "valor": 12500,
+      "baixado": 0,
+      "vencimento": "2026-12-23",
+      "previsao": "2026-12-23",
+      "certeza": "documentado",
+      "origem": "Relatório fictício · C2"
+    },
+    {
+      "id": "V2",
+      "tipo": "entrada",
+      "grupo": "vendas futuras",
+      "parte": "Recebimentos previstos",
+      "valor": 23500,
+      "baixado": 0,
+      "vencimento": null,
+      "previsao": "2026-12-26",
+      "certeza": "estimado",
+      "origem": "Relatório fictício · V2"
+    },
+    {
+      "id": "C3",
+      "tipo": "entrada",
+      "grupo": "cartoes",
+      "parte": "Agenda de cartões",
+      "valor": 12500,
+      "baixado": 0,
+      "vencimento": "2026-12-30",
+      "previsao": "2026-12-30",
+      "certeza": "documentado",
+      "origem": "Relatório fictício · C3"
+    },
+    {
+      "id": "V3",
+      "tipo": "entrada",
+      "grupo": "vendas futuras",
+      "parte": "Recebimentos previstos",
+      "valor": 23500,
+      "baixado": 0,
+      "vencimento": null,
+      "previsao": "2027-01-02",
+      "certeza": "estimado",
+      "origem": "Relatório fictício · V3"
+    }
+  ],
+  "lojas": [
+    {
+      "loja": "Loja Centro",
+      "receita": 585000,
+      "cmv": 432000,
+      "despesas": 132000,
+      "orc_resultado": 28000,
+      "comparavel": true,
+      "receita_base": 550000,
+      "cupons": 11500,
+      "unidades": 47000,
+      "origem": "DRE gerencial, orçamento e PDV fictícios · Loja Centro",
+      "orc_receita": 575000,
+      "orc_cmv": 422000,
+      "orc_despesas": 125000
+    },
+    {
+      "loja": "Loja Bairro",
+      "receita": 415000,
+      "cmv": 310000,
+      "despesas": 97000,
+      "orc_resultado": 18000,
+      "comparavel": true,
+      "receita_base": 400000,
+      "cupons": 9100,
+      "unidades": 36500,
+      "origem": "DRE gerencial, orçamento e PDV fictícios · Loja Bairro",
+      "orc_receita": 400000,
+      "orc_cmv": 291000,
+      "orc_despesas": 91000
+    }
+  ],
+  "giro_inicio": "2026-11-01",
+  "giro_fim": "2026-11-30",
+  "giro": [
+    {
+      "id": "GC1",
+      "loja": "Loja Centro",
+      "departamento": "Mercearia",
+      "estoque_custo": 160000,
+      "fornecedores_mercadoria": 98000,
+      "estoque_medio": 150000,
+      "cmv_periodo": 150000,
+      "receber_medio": 27000,
+      "vendas_prazo": 90000,
+      "fornecedores_medio": 96000,
+      "compras_prazo": 120000,
+      "origem": "Inventário, razão comercial e vendas a prazo fictícios · Centro"
+    },
+    {
+      "id": "GC2",
+      "loja": "Loja Bairro",
+      "departamento": "FLV",
+      "estoque_custo": 30000,
+      "fornecedores_mercadoria": 36000,
+      "estoque_medio": 28000,
+      "cmv_periodo": 120000,
+      "receber_medio": null,
+      "vendas_prazo": null,
+      "fornecedores_medio": 32000,
+      "compras_prazo": 120000,
+      "origem": "Inventário e razão de compras fictícios · Bairro; recebíveis sem rateio"
+    }
+  ],
+  "acoes": [
+    {
+      "id": "AC1",
+      "decisao": "Conferir lotes da mercearia com estoque e sem venda antes do novo pedido.",
+      "responsavel": "Compras · Centro",
+      "indicador": "Valor a custo de lotes quitados e sem saída no intervalo acordado",
+      "estado": "em andamento",
+      "prazo": "2026-12-11",
+      "origem": "Reunião fictícia de compras · pauta GC1"
+    }
+  ],
+  "direcionadores": [
+    {
+      "id": "D01",
+      "despesa": "Entregas terceirizadas",
+      "centro": "Distribuição · rede",
+      "unidade": "rota",
+      "inicio": "2026-11-01",
+      "fim": "2026-11-30",
+      "qtd_orc": 400,
+      "qtd_real": 440,
+      "preco_orc": 30,
+      "preco_real": 32,
+      "origem": "Plano e faturas fictícias de transporte; despesa já incluída na DRE"
+    }
+  ]
+}

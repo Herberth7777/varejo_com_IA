@@ -1,0 +1,29 @@
+{
+  "rede": "demonstracao",
+  "corte": "2026-12-08",
+  "fonte": "Exercício fictício da Loja Escola",
+  "pontos": [
+    {
+      "id": "T-1",
+      "loja": "Centro",
+      "evidencia": "Foto fictícia A",
+      "aceite": true,
+      "acordo": "CAMP-01",
+      "posicao": "Ponta de gôndola",
+      "responsavel": "Equipe da loja",
+      "prazo": "2026-12-07",
+      "verba_ponto": 250
+    },
+    {
+      "id": "T-2",
+      "loja": "Bairro",
+      "evidencia": null,
+      "aceite": false,
+      "acordo": "CAMP-01",
+      "posicao": "Ponta de gôndola",
+      "responsavel": "Equipe da loja",
+      "prazo": "2026-12-07",
+      "verba_ponto": 250
+    }
+  ]
+}

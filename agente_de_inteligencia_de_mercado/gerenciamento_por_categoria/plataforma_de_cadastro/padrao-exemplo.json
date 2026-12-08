@@ -1,0 +1,14 @@
+{
+  "nome": "Cadastro de produtos · exemplo",
+  "separador": ";",
+  "campos": [
+    {"saida":"COD_FORNECEDOR","fontes":["Código do fornecedor","Referência"],"etapa":"Cadastro","obrigatorio":true},
+    {"saida":"DESCRICAO","fontes":["Descrição comercial","Descrição","Produto"],"etapa":"Cadastro","obrigatorio":true,"formato":"maiusculas"},
+    {"saida":"GTIN","fontes":["EAN","Código de barras"],"etapa":"Cadastro","obrigatorio":false},
+    {"saida":"UN_VENDA","fontes":["Unidade","Unidade comercial"],"etapa":"Cadastro","obrigatorio":true,
+     "opcoes":[{"codigo":"UN","descricao":"Unidade","aliases":["peça","unidade"]},{"codigo":"KG","descricao":"Quilograma","aliases":["quilo"]}]},
+    {"saida":"NCM","fontes":["Classificação NCM"],"etapa":"Fiscal","obrigatorio":true,"digitos":8},
+    {"saida":"GRUPO_ERP","fontes":["Família","Categoria fornecedor"],"etapa":"GC","obrigatorio":true,
+     "opcoes":[{"codigo":"G01","descricao":"Massas secas","aliases":["macarrão"]},{"codigo":"G02","descricao":"Biscoitos","aliases":[]}]}
+  ]
+}

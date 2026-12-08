@@ -1,0 +1,57 @@
+{
+  "rede": "demonstracao",
+  "corte": "2026-12-08",
+  "fonte": "Compra fictícia para treinamento",
+  "estabelecimento": "00000000000000",
+  "plano": [
+    {
+      "codigo": "1.01",
+      "grupo": "estoque"
+    },
+    {
+      "codigo": "2.01",
+      "grupo": "fornecedores"
+    }
+  ],
+  "notas": [
+    {
+      "chave": "33333333333333333333333333333333333333333333",
+      "xml": "nota-ficticia.xml",
+      "total": 1000,
+      "total_erp": 1000,
+      "liquido_fornecedor": 1000,
+      "situacao": "autorizada",
+      "evidencia_eventos": "Simulação de posição de eventos no corte",
+      "validacao_tecnica": "pendente",
+      "evidencia_tecnica": null,
+      "partidas": [
+        {
+          "linha": "1",
+          "conta": "1.01",
+          "lado": "D",
+          "valor": 1000
+        },
+        {
+          "linha": "2",
+          "conta": "2.01",
+          "lado": "C",
+          "valor": 1000
+        }
+      ],
+      "parcelas": [
+        {
+          "id": "P1",
+          "vencimento": "2026-12-20",
+          "principal": 600
+        },
+        {
+          "id": "P2",
+          "vencimento": "2027-01-20",
+          "principal": 350
+        }
+      ],
+      "corte_eventos": "2026-12-08",
+      "sha256_validado": null
+    }
+  ]
+}

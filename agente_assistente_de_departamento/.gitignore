@@ -1,0 +1,13 @@
+# O material público deste módulo é explícito. Dados locais e seus derivados ficam privados.
+*
+!/.gitignore
+!/AGENTS.md
+!/README.md
+!/importar.py
+!/painel.template.html
+!/*/
+/*/*
+!/*/SKILL.md
+!/exemplos/abertura-ficticia.csv
+!/exemplos/atualizacao-ficticia.csv
+!/exemplos/painel-ficticio.html

@@ -1,0 +1,4 @@
+{
+  "fornecedor":"Fornecedor fictício", "referencia":"DEMO-001", "documento":"Ficha demonstrativa",
+  "itens":[{"Código do fornecedor":{"valor":"00124","origem":"linha 1, referência"},"Descrição comercial":{"valor":"Macarrão parafuso 500 g","origem":"linha 1, produto"},"EAN":{"valor":"0000000000000","origem":"linha 1, exemplo fictício"},"Unidade":{"valor":"peça","origem":"linha 1, unidade"},"Classificação NCM":{"valor":"00000000","origem":"linha 1, classificação fictícia"},"Família":{"valor":"macarrão","origem":"linha 1, família"}}]
+}

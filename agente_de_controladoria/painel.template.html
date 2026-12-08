@@ -1,0 +1,129 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Controladoria da rede</title>
+<style>
+:root{--marca:#194e48;--sobre:#fff;--mist:#f4f5ef;--ink:#1e302c;--muted:#53665e;--line:#d3dcd4;--warn:#913b20;font:16px/1.45 "Instrument Sans",system-ui,sans-serif;color:var(--ink);background:var(--mist)}*{box-sizing:border-box}body{margin:0}header{background:var(--marca);color:var(--sobre)}header>div,main{max-width:1380px;margin:auto;padding:24px clamp(16px,4vw,56px)}header h1{font-size:clamp(2rem,4.5vw,3.6rem);line-height:1;letter-spacing:-.055em;margin:15px 0 9px}header p{margin-bottom:0}header .logo-rede{margin-left:4vw;margin-top:8px}h2,h3{line-height:1.18;letter-spacing:-.025em;margin:0 0 10px}h2{font-size:1.35rem}p{margin:7px 0 12px}.linha,nav{display:flex;align-items:end;gap:10px;flex-wrap:wrap}nav{margin:18px 0 8px;border-bottom:1px solid var(--line);padding-bottom:8px}button,select,input{border:1px solid #acbbb0;font:inherit;border-radius:7px;padding:7px 10px;background:white;color:var(--ink);max-width:100%}button{cursor:pointer}nav button{border:0;background:transparent}nav button[aria-pressed="true"]{background:var(--marca);color:var(--sobre)}label,small,.nota{color:var(--muted);font-size:.86rem}label{display:grid;gap:3px;font-weight:600}.cards,.duas{display:grid;gap:12px;margin:14px 0}.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.duas{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}article,.card,details{background:white;border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0;margin-bottom:12px}.card,.duas article{margin:0}.card strong{font-size:clamp(20px,2.3vw,36px);display:block;font-weight:650;letter-spacing:-.045em}.neg{color:var(--warn)}.scroll{overflow:auto;max-height:540px}.scroll table{font-variant-numeric:tabular-nums;width:100%;border-collapse:collapse}th,td{text-align:right;vertical-align:top;padding:8px 9px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-size:.81rem;position:sticky;top:0;background:white}th:first-child,td:first-child{text-align:left}td button{padding:3px 8px}.alerta{padding:2px 0 2px 12px;border-left:3px solid #b97448;margin-bottom:14px}.alerta p{margin:3px 0}.grafico{width:100%;height:auto;display:block}.grafico text{font:12px system-ui;fill:var(--muted)}.grafico circle{cursor:pointer}.grafico circle:focus{stroke:#151a18;stroke-width:4}.aba[hidden]{display:none}.nota{margin:8px 0}summary{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+@media(max-width:850px){.cards{grid-template-columns:1fr 1fr}.duas{grid-template-columns:1fr}main{padding:14px}}@media(max-width:500px){.card,article,details{padding:12px}.cards,.duas{gap:7px}nav{gap:2px}nav button{padding:6px}.linha>*{max-width:100%}}
+</style>
+<header><div><span id="rede"></span><h1>Controladoria da rede</h1><p id="corte"></p></div></header>
+<main><div class="linha"><label>Posição de abertura<select id="revisao"></select></label><label>Recebimentos projetados<select id="atraso"><option value="0">Na data prevista</option><option value="3">Simular atraso de 3 dias</option><option value="7">Simular atraso de 7 dias</option></select></label><label>Projeção<select id="doc"><option value="0">Com estimativas</option><option value="1">Somente documentados</option></select></label></div>
+<nav aria-label="Visões"><button data-aba="resumo">Resumo dos sócios</button><button data-aba="fluxo">Fluxo de 28 dias</button><button data-aba="aging">Fornecedores</button><button data-aba="dre">Resultado das lojas</button><button data-aba="capital">Capital de giro e ações</button><button data-aba="controle">Conciliação e fontes</button></nav>
+<section id="resumo" class="aba"></section><section id="fluxo" class="aba" hidden></section><section id="aging" class="aba" hidden></section><section id="dre" class="aba" hidden></section><section id="capital" class="aba" hidden></section><section id="controle" class="aba" hidden></section>
+</main><script type="application/json" id="dados">__POSICAO__</script><script>
+"use strict";
+const base=JSON.parse(document.querySelector("#dados").textContent), el=id=>document.getElementById(id);
+const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const moeda=new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"}),num=new Intl.NumberFormat("pt-BR",{maximumFractionDigits:2});
+const rs=x=>x==null?"s/d":moeda.format(x/100), dt=d=>d?d.split("-").reverse().join("/"):"sem data";
+const pct=(n,d)=>n!=null&&d>0?num.format(100*n/d)+"%":"s/d";
+const soma=(a,k)=>a.reduce((s,v)=>s+v[k],0);
+const completa=(a,k)=>a.length&&a.every(v=>v[k]!=null)?soma(a,k):null;
+const card=(t,v,n,bad=false)=>'<div class="card"><small>'+esc(t)+'</small><strong class="'+(bad?"neg":"")+'">'+esc(v)+'</strong><small>'+esc(n)+'</small></div>';
+const tabela=(cols,rows)=>'<div class="scroll"><table><thead><tr>'+cols.map(x=>'<th>'+esc(x)+'</th>').join("")+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
+const box=(t,body)=>'<article><h2>'+esc(t)+'</h2>'+body+'</article>';
+const alerta=(t,p)=>'<div class="alerta"><b>'+esc(t)+'</b><p>'+esc(p)+'</p></div>';
+const ausente=msg=>'<p class="nota">'+esc(msg)+'</p>';
+let v,serie,atrasados,aba="resumo",diaSelecionado,listaTitulos;
+function mudar(nome){aba=nome;for(const s of document.querySelectorAll(".aba"))s.hidden=s.id!==nome;for(const b of document.querySelectorAll("nav button"))b.setAttribute("aria-pressed",String(b.dataset.aba===nome));}
+function grafico(){
+ if(!serie)return ausente("A projeção precisa de uma posição bancária de abertura e da carteira de entradas e saídas.");
+ const valores=[v.caixa,...serie.map(d=>d.saldo)],lo=Math.min(0,...valores),hi=Math.max(1,v.piso||0,...valores);
+ const x=i=>82+i*(526/28),y=n=>18+145*(hi-n)/(hi-lo);
+ const linha=valores.map((n,i)=>x(i)+","+y(n)).join(" ");
+ const guia=(valor,cor,tracejado)=>'<line x1="82" x2="608" y1="'+y(valor)+'" y2="'+y(valor)+'" stroke="'+cor+'" stroke-dasharray="'+tracejado+'"/>';
+ return '<svg class="grafico" viewBox="0 0 625 205" role="group" aria-label="Saldo de abertura e fechamentos projetados; selecione um dia">'+guia(0,"#9a785d","4 4")+(v.piso!=null?guia(v.piso,"#8e9d91","2 4"):"")+
+ '<text x="2" y="'+(y(hi)+5)+'">'+esc(num.format(hi/100000))+' mil</text><text x="2" y="'+(y(lo)+4)+'">'+esc(num.format(lo/100000))+' mil</text><polyline points="'+linha+'" fill="none" stroke="var(--marca)" stroke-width="3"/>'+
+ serie.map((d,i)=>'<circle tabindex="0" role="button" aria-label="'+dt(d.data)+' '+rs(d.saldo)+'" data-dia="'+i+'" cx="'+x(i+1)+'" cy="'+y(d.saldo)+'" r="4" fill="'+(d.saldo<0?"#a5472b":"var(--marca)")+'"><title>'+dt(d.data)+' · '+rs(d.saldo)+'</title></circle>').join("")+
+ [0,7,14,21,27].map(i=>'<text text-anchor="middle" x="'+x(i+1)+'" y="190">'+dt(serie[i].data).slice(0,5)+'</text>').join("")+'</svg><small>Linha contínua: saldo. Referências pontilhadas: zero e piso, quando informado. Selecione um dia para conferir os movimentos.</small>';
+}
+function geral(){
+ const primeira=serie?.find(d=>d.saldo<0),menor=serie?.reduce((a,b)=>b.saldo<a.saldo?b:a),piso=serie?.find(d=>d.saldo<v.piso);
+ const montante=atrasados==null?null:soma(atrasados,"aberto");
+ const sem=(v.titulos||[]).filter(t=>!t.previsao);
+ let avisos=v.caixa!=null&&v.caixa<0?alerta("Déficit já na abertura","Faltam "+rs(-v.caixa)+" no corte informado."):"";
+ if(primeira){const saidas=primeira.ids.map(id=>listaTitulos.get(id)).filter(t=>t.tipo==="saida").sort((a,b)=>b.aberto-a.aberto);
+ avisos+=alerta("Primeiro fechamento negativo",dt(primeira.data)+" fecha em "+rs(primeira.saldo)+". "+(saidas[0]?"Maior saída do dia: "+saidas[0].parte+" ("+rs(saidas[0].aberto)+", "+saidas[0].id+").":"Confira o saldo transportado do dia anterior."));}
+ else if(serie)avisos+=alerta("Saldo projetado", "Todos os fechamentos com os movimentos datados ficam em zero ou acima.");
+ if(v.piso!=null&&piso)avisos+=alerta("Piso de caixa",dt(piso.data)+" fecha abaixo da reserva de "+rs(v.piso)+".");
+ if(sem.length)avisos+=alerta("Sem previsão de liquidação",rs(soma(sem.filter(t=>t.tipo==="entrada"),"aberto"))+" a receber e "+rs(soma(sem.filter(t=>t.tipo==="saida"),"aberto"))+" a pagar fora da curva. Confirme as datas.");
+ if(v.contas?.some(c=>c.diferenca!==null&&c.diferenca!==0))avisos+=alerta("Conciliação pendente","Há diferença entre extrato e razão. Abra Conciliação e fontes para identificar a conta.");
+ if(!avisos)avisos=ausente("Receba os saldos e a carteira para avaliar a liquidez.");
+ let resultado="";
+ const hoje=serie?.[0];
+ const a=v.lojas, receita=completa(a,"receita"),cmv=completa(a,"cmv"),desp=completa(a,"despesas"),meta=completa(a,"orc_resultado");
+ if(cmv!=null&&desp!=null){const r=receita-cmv-desp;resultado=box("Desempenho das lojas",'<p>Resultado gerencial no período de '+dt(v.periodo[0])+' a '+dt(v.periodo[1])+': <strong>'+rs(r)+'</strong>.'+(meta==null?"":" Desvio frente ao orçamento: <strong>"+rs(r-meta)+"</strong>.")+'</p><button data-ir="dre">Conferir por loja</button>');}
+ el("resumo").innerHTML='<div class="cards">'+card("Caixa na abertura",rs(v.caixa),"Extratos no corte")+card("Primeiro dia negativo",primeira?dt(primeira.data):serie?"Nenhum":"s/d","Fechamento projetado",!!primeira)+card("Menor fechamento",rs(menor?.saldo),menor?dt(menor.data):"Sem projeção",menor?.saldo<0)+card("Fornecedores em atraso",rs(montante),"Saldo aberto no corte",montante>0)+'</div><div class="duas">'+box("Caixa diário · quatro semanas",grafico())+box("O que conferir hoje",avisos)+'</div>'+(hoje?box("Movimentação prevista para hoje",tabela(["Abertura","Entradas","Saídas","Fechamento"],[[rs(hoje.abertura),rs(hoje.entrada),rs(hoje.saida),rs(hoje.saldo)]])):"")+resultado+box("Cobertura informada",esc(v.cobertura));
+}
+function fluxo(){
+ if(!serie){el("fluxo").innerHTML=box("Fluxo de caixa",ausente("Faltam contas com saldo na abertura ou títulos da rede."));return;}
+ const semanas=Array.from({length:4},(_,i)=>serie.slice(i*7,i*7+7));
+ el("fluxo").innerHTML=box("Projeção semanal",tabela(["Semana","Abertura","Entradas","Saídas","Fechamento"],semanas.map(s=>[dt(s[0].data)+" – "+dt(s[6].data),rs(s[0].abertura),rs(soma(s,"entrada")),rs(soma(s,"saida")),rs(s[6].saldo)])))+
+ box("Movimentos do dia",'<label>Data<select id="dataDia">'+serie.map((d,i)=>'<option value="'+i+'">'+dt(d.data)+'</option>').join("")+'</select></label><div id="movimentos"></div>')+
+ box("Fluxo diário",tabela(["Data","Abertura","Entradas","Saídas","Fechamento"],serie.map(d=>[dt(d.data),rs(d.abertura),rs(d.entrada),rs(d.saida),rs(d.saldo)])));
+ el("dataDia").value=diaSelecionado;el("dataDia").onchange=()=>{diaSelecionado=Number(el("dataDia").value);movimentos();};movimentos();
+}
+function movimentos(){const d=serie[diaSelecionado];el("movimentos").innerHTML='<p>Abertura '+rs(d.abertura)+' · Fechamento '+rs(d.saldo)+'</p>'+detalhar(d.ids.map(id=>listaTitulos.get(id)));}
+function detalhar(itens){
+ if(!itens.length)return ausente("Nenhum movimento neste recorte.");
+ return tabela(["Parcela","Parte","Grupo","Fluxo","Vencimento","Previsão-base","Aberto","Base","Fonte"],itens.map(t=>[t.id,t.parte,t.grupo,t.tipo,dt(t.vencimento),dt(t.previsao),rs(t.aberto),t.certeza,t.origem]));
+}
+function aging(){
+ if(atrasados==null){el("aging").innerHTML=box("Fornecedores",ausente("Carteira de títulos não informada."));return;}
+ const faixas=[[1,7],[8,30],[31,60],[61,90],[91,Infinity]];
+ const resumo=faixas.map(([a,b])=>{const lista=atrasados.filter(t=>t.idade>=a&&t.idade<=b);return [Number.isFinite(b)?a+"–"+b+" dias":"91+ dias",lista.length,rs(soma(lista,"aberto"))];});
+ const porParte=new Map();for(const t of atrasados)porParte.set(t.parte,(porParte.get(t.parte)||0)+t.aberto);
+ el("aging").innerHTML='<div class="duas">'+box("Idade da dívida no corte",tabela(["Atraso","Parcelas","Saldo aberto"],resumo))+box("Exposição por fornecedor",tabela(["Fornecedor","Em atraso"],[...porParte].sort((a,b)=>b[1]-a[1]).map(([p,n])=>[p,rs(n)])))+'</div>'+box("Parcelas vencidas",'<label>Buscar fornecedor ou parcela<input id="buscar" type="search"></label><div id="parcelas"></div>');
+ function buscar(){const filtro=el("buscar").value.toLowerCase();
+ el("parcelas").innerHTML=tabela(["Parcela","Fornecedor","Vencimento","Dias","Original","Baixado","Em aberto","Previsão-base","Fonte"],atrasados.filter(t=>(t.parte+" "+t.id).toLowerCase().includes(filtro)).map(t=>[t.id,t.parte,dt(t.vencimento),t.idade,rs(t.valor),rs(t.baixado),rs(t.aberto),dt(t.previsao),t.origem]));}
+ buscar();el("buscar").oninput=buscar;
+}
+function orcamento(){
+ if(!v.direcionadores.length)return "";
+ return box("Por que a despesa mudou?",ausente("Volume ao preço orçado + mudança de preço na quantidade realizada = desvio de custo. Valor positivo aumenta a despesa.")+
+ tabela(["Despesa","Centro","Período","Orçado","Realizado","Efeito volume","Efeito preço","Desvio total","Memória de cálculo","Fonte"],v.direcionadores.map(r=>[r.despesa,r.centro,dt(r.inicio)+" – "+dt(r.fim),rs(r.orcado),rs(r.realizado),rs(r.efeito_volume),rs(r.efeito_preco),rs(r.realizado-r.orcado),num.format(r.q0)+" × "+rs(r.p0)+" → "+num.format(r.q1)+" × "+rs(r.p1)+" por "+r.unidade,r.origem])));
+}
+function lojas(){
+ if(!v.lojas.length){el("dre").innerHTML=box("Resultado por competência",ausente("Fechamento de lojas não informado para esta posição."));return;}
+ el("dre").innerHTML=box("Resultado por competência",'<div class="linha"><label>Loja<select id="loja"><option value="">Todas</option>'+v.lojas.map(r=>'<option>'+esc(r.loja)+'</option>').join("")+'</select></label><small>'+dt(v.periodo[0])+' – '+dt(v.periodo[1])+'</small></div><div id="dreConteudo"></div>');
+ function calc(){const a=v.lojas.filter(r=>!el("loja").value||r.loja===el("loja").value),R=completa(a,"receita"),C=completa(a,"cmv"),D=completa(a,"despesas"),O=completa(a,"orc_resultado"),q=completa(a,"cupons"),u=completa(a,"unidades");
+ const margem=C==null?null:R-C,res=margem==null||D==null?null:margem-D,pares=a.filter(r=>r.comparavel),ant=completa(pares,"receita_base");
+ const ponte=[["Receita líquida","receita","orc_receita",1],["CMV","cmv","orc_cmv",-1],["Despesas operacionais","despesas","orc_despesas",-1]].map(([label,real,orc,sinal])=>{const x=completa(a,real),y=completa(a,orc);return [label,rs(x),rs(y),rs(x!=null&&y!=null?sinal*(x-y):null)];});
+ el("dreConteudo").innerHTML='<div class="cards">'+card("Receita líquida",rs(R),"No período")+card("Margem bruta",rs(margem),pct(margem,R)+" da receita")+card("Despesas operacionais",rs(D),pct(D,R)+" da receita")+card("Resultado gerencial",rs(res),O!=null&&res!=null?"Desvio do orçamento "+rs(res-O):"Receita − CMV − despesas")+'</div>'+
+ tabela(["Loja","Receita","CMV","Despesas","Resultado","Orçado","Desvio","Fonte"],a.map(r=>{const n=r.cmv!=null&&r.despesas!=null?r.receita-r.cmv-r.despesas:null;return [r.loja,rs(r.receita),rs(r.cmv),rs(r.despesas),rs(n),rs(r.orc_resultado),rs(n!=null&&r.orc_resultado!=null?n-r.orc_resultado:null),r.origem];}))+
+ '<h3>O que explica o desvio do orçamento</h3>'+tabela(["Componente","Realizado","Orçado","Efeito sobre o resultado"],ponte)+'<h3>Indicadores comerciais</h3>'+tabela(["Vendas em lojas comparáveis","Lojas na comparação","Cupons","Itens vendidos","Ticket médio líquido","Unidades por cupom"],[[ant>0?pct(soma(pares,"receita")-ant,ant):"s/d",pares.length+" de "+a.length,q==null?"s/d":num.format(q),u==null?"s/d":num.format(u),q>0?rs(R/q):"s/d",q>0&&u!=null?num.format(u/q):"s/d"]])+
+ ausente((ant!=null?"Base comparável: "+dt(v.base[0])+" a "+dt(v.base[1])+". ":"")+"Resultado gerencial considera os componentes informados; s/d indica dado ausente ou denominador inválido.");}
+ calc();el("loja").onchange=calc;
+}
+function controles(){
+ const anterior=base.versoes.find(r=>r.escopo===v.escopo&&r.corte<v.corte&&r.cenarios["0-0"]&&r.contas&&v.contas&&JSON.stringify(r.contas.map(x=>x.conta).sort())===JSON.stringify(v.contas.map(x=>x.conta).sort()));
+ const ontem=new Date(Date.parse(v.corte+"T00:00:00Z")-86400000).toISOString().slice(0,10);
+ const prev=anterior?.cenarios["0-0"].find(r=>r.data===ontem);
+ const conciliacao=v.contas?tabela(["Conta","Extrato disponível","Razão","Diferença","Fonte"],v.contas.map(c=>[c.conta,rs(c.saldo),rs(c.razao),rs(c.diferenca),c.origem])):ausente("Saldos bancários não informados.");
+ let html=box("Extrato e razão na abertura",conciliacao)+box("Abertura observada × previsão anterior",prev?'<p>A posição de '+dt(anterior.corte)+' projetava '+rs(prev.saldo)+' no fechamento de '+dt(ontem)+'. A abertura observada é '+rs(v.caixa)+'. Diferença: <strong>'+rs(v.caixa-prev.saldo)+'</strong>.</p>':ausente("Requer uma posição anterior do mesmo escopo e contas, com projeção para a véspera deste corte."));
+ if(v.titulos){html+=box("Em aberto sem data prevista",detalhar(v.titulos.filter(t=>!t.previsao)))+box("Carteira aberta na origem · todas as datas",detalhar(v.titulos));}
+ el("controle").innerHTML=html+box("Cobertura e premissas",esc(v.cobertura)+ausente("Saldos são de abertura. A projeção acumula movimentos em 28 dias corridos. Em atraso significa vencimento anterior ao corte. Filtros de cenário alteram apenas a projeção. Valores em reais."));
+}
+function capital(){
+ const dias=n=>n==null?"s/d":num.format(n)+" dias";
+ const visual=v.giro.length?tabela(["Loja","Departamento","Estoque a custo","Fornecedores de mercadoria","Estoque menos fornecedores","% do estoque","Fonte"],v.giro.map(r=>[r.loja,r.departamento,rs(r.estoque_custo),rs(r.fornecedores_mercadoria),rs(r.exposicao),pct(r.exposicao,r.estoque_custo),r.origem])):ausente("Envie o inventário a custo e o contas a pagar de mercadoria na mesma base de avaliação.");
+ let html=box("Quem financia o estoque?",visual+ausente("A diferença compara os saldos no corte. Para identificar um lote pago e sem giro, cruze o estoque com a nota, a baixa do pagamento e as vendas."));
+ if(v.giro.length){
+   html+=box("Quanto tempo a operação precisa financiar?",ausente("Saldos médios e fluxos de "+dt(v.periodo_giro[0])+" a "+dt(v.periodo_giro[1])+". Ciclo financeiro = dias de estoque + dias para receber − dias para pagar.")+
+     tabela(["Loja","Departamento","Estoque","Recebimento","Pagamento","Ciclo financeiro","Fonte"],v.giro.map(r=>[r.loja,r.departamento,dias(r.pme),dias(r.pmr),dias(r.pmp),dias(r.ciclo),r.origem])));
+ }
+ html+=box("Decisões para acompanhar",v.acoes.length?tabela(["Ação","Responsável","Prazo","Situação no corte","Medida de verificação","Origem"],v.acoes.map(a=>[a.decisao,a.responsavel,dt(a.prazo),a.estado+(a.vencida?" · vencida":""),a.indicador,a.origem])):ausente("Sem ações informadas para esta posição."));
+ el("capital").innerHTML=html;
+}
+function atualizar(){
+ v=base.versoes[Number(el("revisao").value)];serie=v.cenarios[el("atraso").value+"-"+el("doc").value];listaTitulos=new Map((v.titulos||[]).map(t=>[t.id,t]));
+ atrasados=v.titulos===null?null:v.titulos.filter(t=>t.grupo==="fornecedor"&&t.tipo==="saida"&&t.idade>0).sort((a,b)=>b.aberto-a.aberto);
+ diaSelecionado=serie?Math.max(0,serie.findIndex(d=>d.saldo<0)):0;
+ el("corte").textContent="Abertura de "+dt(v.corte)+" · "+v.escopo;
+ geral();fluxo();aging();lojas();el("dre").insertAdjacentHTML("beforeend",orcamento());capital();controles();mudar(aba);
+ for(const c of document.querySelectorAll("[data-dia]")){const ir=()=>{diaSelecionado=Number(c.dataset.dia);el("dataDia").value=diaSelecionado;movimentos();mudar("fluxo");};c.onclick=ir;c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();ir();}};}
+ for(const b of document.querySelectorAll("[data-ir]"))b.onclick=()=>mudar(b.dataset.ir);
+}
+el("rede").textContent=base.rede==="demonstracao"?"Varejo com IA · Demonstração fictícia":base.rede;
+base.versoes.forEach((v,i)=>el("revisao").add(new Option(dt(v.corte)+" · revisão "+v.id,i)));
+for(const id of ["revisao","atraso","doc"])el(id).onchange=atualizar;
+for(const b of document.querySelectorAll("nav button"))b.onclick=()=>mudar(b.dataset.aba);
+atualizar();
+</script></html>

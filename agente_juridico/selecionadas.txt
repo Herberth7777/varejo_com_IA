@@ -1,0 +1,12 @@
+federal/decretos-lei/1943/del-5452-1943-05-01.md
+federal/leis-ordinarias/1990/lei-8078-1990-09-11.md
+federal/leis-ordinarias/2000/lei-10101-2000-12-19.md
+federal/leis-ordinarias/2002/lei-10406-2002-01-10.md
+federal/leis-ordinarias/2004/lei-10962-2004-10-11.md
+federal/decretos/2013/dec-7962-2013-03-15.md
+federal/leis-ordinarias/2018/lei-13709-2018-08-14.md
+constituicao.md
+federal/decretos/2006/dec-5903-2006-09-20.md
+federal/leis-ordinarias/1850/lei-556-1850-06-25.md
+federal/leis-ordinarias/1949/lei-605-1949-01-05.md
+federal/leis-ordinarias/2013/lei-12790-2013-03-14.md

@@ -1,0 +1,5 @@
+data;loja;sku;produto;grupo;unidade;quantidade;venda;cmv;perda;meta;origem
+2026-10-01;Loja A fictícia;F01;Banana fictícia;Frutas;kg;20;100;64;4;110;Lote A
+2026-10-01;Loja A fictícia;F02;Tomate fictício;Legumes;kg;10;80;56;2;75;Lote B
+2026-10-02;Loja A fictícia;F01;Banana fictícia;Frutas;kg;25;125;80;5;110;Lote A
+2026-10-02;Loja A fictícia;F02;Tomate fictício;Legumes;kg;10;80;56;2;75;Lote B

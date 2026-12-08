@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Acompanhamento do comprador</title>
+<style>
+:root{--ink:#142f2a;--green:#146958;--paper:#f4f4ed;--line:#d5ded5;--muted:#50685f;font:16px/1.48 "DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper)}*{box-sizing:border-box}body{margin:0}main,header>div{max-width:1270px;margin:auto;padding:24px clamp(16px,4vw,56px)}header{background:#123b33;color:#fff}header>div{padding-top:30px;padding-bottom:30px}.brand{color:#b9e9cb;font-weight:600}h1{font-size:clamp(32px,5vw,64px);letter-spacing:-.055em;line-height:1.02;margin:18px 0 10px}h2{font-size:21px;letter-spacing:-.03em;margin:0 0 12px}p{margin:6px 0 12px}.toolbar,.kpis,.cols{display:grid;gap:12px}.toolbar{grid-template-columns:repeat(4,minmax(0,1fr));align-items:end}.kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin:14px 0}.cols{grid-template-columns:1fr 1fr}.card,article,details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}article,details{margin-bottom:12px}.card small,.caption,label{font-size:.83rem;color:var(--muted)}.card strong{display:block;font-size:clamp(19px,2.3vw,32px);letter-spacing:-.045em}.card b{font-weight:600}label{display:block;font-weight:600}input,select,button{font:inherit;border:1px solid #b7c6bb;background:white;color:var(--ink);border-radius:6px;padding:7px 9px;width:100%}button{width:auto;cursor:pointer}.scroll{overflow:auto}table{width:100%;border-collapse:collapse}th,td{text-align:right;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-size:.8rem}th:first-child,td:first-child{text-align:left}.bars{max-height:335px;overflow:auto}.bar{display:grid;grid-template-columns:90px minmax(50px,1fr) auto;gap:10px;align-items:center;font-size:.85rem;margin:8px 0}.track{background:#eff3ed;border-radius:3px}.fill{display:block;height:10px;border-radius:3px;background:#28846b}.neg{background:#aa4d2c}.reading{border-left:3px solid #6c9b6d;padding-left:12px;margin:14px 0}.note{white-space:pre-wrap}.caption{margin:8px 0}summary{cursor:pointer;font-weight:600}.paging{display:flex;gap:12px;align-items:center;margin-top:12px}button:disabled{opacity:.45}.filter-note{min-height:1.3em}#grouping,#search{max-width:320px} @media(max-width:760px){.toolbar,.kpis{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr}.bar{grid-template-columns:80px 1fr auto}main{padding:16px}.card,article{padding:12px}}@media print{.toolbar,.paging{display:none}body{background:white}.scroll,.bars{overflow:visible;max-height:none}}
+</style>
+<header><div><div class="brand">Varejo com IA &nbsp;/&nbsp; Demonstração fictícia</div><h1 id="title"></h1><span id="question"></span></div></header>
+<main>
+<div class="toolbar"><label>De<input type="date" id="start"></label><label>Até<input type="date" id="end"></label><label>Loja<select id="store"></select></label><label>Família<select id="group"></select></label></div>
+<p class="caption filter-note" id="coverage" role="status"></p><div class="kpis" id="kpis"></div>
+<div class="cols"><article><h2>Vendas por dia</h2><div id="trend" class="bars"></div></article><article><h2>Leitura do período</h2><label>Comparar com<select id="compare"><option value="mes">Mês anterior · mesmos dias</option><option value="janela">Intervalo imediatamente anterior</option></select></label><div id="insights"></div></article></div>
+<article id="specialist" hidden><h2>Parecer do especialista</h2><p class="caption">Análise da base completa na atualização indicada no texto.</p><div class="note" id="note"></div></article>
+<article><h2>Onde está o resultado</h2><label>Comparar por<select id="grouping"></select></label><p class="caption">Primeiros dez por venda líquida</p><div class="scroll"><table><thead><tr><th>Segmento</th><th>Venda</th><th>Margem bruta</th><th>Perda</th><th>Meta de venda</th></tr></thead><tbody id="ranking"></tbody></table></div></article>
+<article><h2>Produtos</h2><label>Buscar código ou nome<input id="search" type="search" placeholder="Digite o SKU ou produto"></label><div class="scroll"><table><thead><tr><th>Produto · SKU</th><th>Venda</th><th>Quantidade</th><th>Preço médio</th><th>Margem bruta</th><th>Perda</th></tr></thead><tbody id="products"></tbody></table></div><div class="paging"><button id="prev">Anterior</button><span id="page"></span><button id="next">Próxima</button></div></article>
+<details><summary>Últimas importações e critérios de cálculo</summary><div id="imports" class="scroll"></div><p class="caption">Margem bruta = venda líquida − CMV. Perda é o valor registrado na origem. Taxas usam a soma dos valores sobre a venda líquida positiva. Um indicador com dados incompletos aparece como “s/d”. Preço médio exige quantidade positiva e unidade única informada. Datas sem registro ficam fora dos totais observados.</p></details>
+</main><script type="application/json" id="data">{"titulo": "FLV", "fatos": [{"cmv": 6400, "data": "2026-10-01", "extras": {"origem": "Lote A"}, "grupo": "Frutas", "loja": "Loja A fictícia", "meta": 11000, "nivel": "sku", "perda": 400, "produto": "Banana fictícia", "quantidade": 20.0, "sku": "F01", "unidade": "kg", "venda": 10000}, {"cmv": 5600, "data": "2026-10-01", "extras": {"origem": "Lote B"}, "grupo": "Legumes", "loja": "Loja A fictícia", "meta": 7500, "nivel": "sku", "perda": 200, "produto": "Tomate fictício", "quantidade": 10.0, "sku": "F02", "unidade": "kg", "venda": 8000}, {"cmv": 8000, "data": "2026-10-02", "extras": {"origem": "Lote A"}, "grupo": "Frutas", "loja": "Loja A fictícia", "meta": 11000, "nivel": "sku", "perda": 500, "produto": "Banana fictícia", "quantidade": 25.0, "sku": "F01", "unidade": "kg", "venda": 12500}, {"cmv": 5600, "data": "2026-10-02", "extras": {"origem": "Lote B"}, "grupo": "Legumes", "loja": "Loja A fictícia", "meta": 7500, "nivel": "sku", "perda": 200, "produto": "Tomate fictício", "quantidade": 10.0, "sku": "F02", "unidade": "kg", "venda": 8000}, {"cmv": 7800, "data": "2026-11-01", "extras": {"origem": "Lote A"}, "grupo": "Frutas", "loja": "Loja A fictícia", "meta": 11500, "nivel": "sku", "perda": 300, "produto": "Banana fictícia", "quantidade": 24.0, "sku": "F01", "unidade": "kg", "venda": 12000}, {"cmv": 7500, "data": "2026-11-01", "extras": {"origem": "Lote B"}, "grupo": "Legumes", "loja": "Loja A fictícia", "meta": 9000, "nivel": "sku", "perda": 800, "produto": "Tomate fictício", "quantidade": 10.0, "sku": "F02", "unidade": "kg", "venda": 10000}, {"cmv": 8500, "data": "2026-11-02", "extras": {"origem": "Lote A"}, "grupo": "Frutas", "loja": "Loja A fictícia", "meta": 11500, "nivel": "sku", "perda": 300, "produto": "Banana fictícia", "quantidade": 26.0, "sku": "F01", "unidade": "kg", "venda": 13000}, {"cmv": 9000, "data": "2026-11-02", "extras": {"origem": "Lote B"}, "grupo": "Legumes", "loja": "Loja A fictícia", "meta": 9000, "nivel": "sku", "perda": 1000, "produto": "Tomate fictício", "quantidade": 12.0, "sku": "F02", "unidade": "kg", "venda": 12000}], "cargas": [["atualizacao-ficticia.csv", "2026-12-08 13:02:39", 4, 0, 0], ["abertura-ficticia.csv", "2026-12-08 13:02:39", 4, 0, 0]], "pergunta": "Onde reduzir quebra sem deixar a banca vazia?", "parecer": "Demonstração fictícia · 1 e 2 de novembro de 2026, Loja A. Comparação com os mesmos dias de outubro.\n\nO tomate registrou R$ 18 dos R$ 24 de perdas. Sua venda passou de R$ 160 para R$ 220: R$ 16 de aumento pelo volume e R$ 44 pela mudança do preço médio. A perda passou de R$ 4 para R$ 18. Confira a pesagem e o estado do Lote B na próxima entrega. A base informa kg vendidos; para calcular a quebra física do lote, faltam kg recebidos e kg descartados."}</script><script>
+"use strict";
+const base=JSON.parse(document.getElementById("data").textContent);
+const el=id=>document.getElementById(id);
+const money=new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"});
+const dec=new Intl.NumberFormat("pt-BR",{maximumFractionDigits:2});
+const brl=n=>n==null?"s/d":money.format(n/100);
+const pct=(n,d)=>n==null||d<=0?"s/d":dec.format(n/d*100)+"%";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const unique=a=>Array.from(new Set(a)).sort((x,y)=>x.localeCompare(y,"pt-BR"));
+const option=(v,t)=>new Option(t,v);
+const formatDate=s=>s.split("-").reverse().join("/");
+const shift=(s,days)=>new Date(Date.parse(s+"T00:00:00Z")+days*86400000).toISOString().slice(0,10);
+const groupBy=(rows,key)=>{
+  const groups=new Map();
+  for(const row of rows){const name=key(row);if(!groups.has(name))groups.set(name,[]);groups.get(name).push(row);}
+  return groups;
+};
+function totals(rows){
+  function sum(field){return rows.length&&rows.every(r=>r[field]!=null)?rows.reduce((s,r)=>s+r[field],0):null;}
+  const venda=sum("venda"),cmv=sum("cmv");
+  return {venda,margem:cmv==null?null:venda-cmv,perda:sum("perda"),meta:sum("meta"),quantidade:sum("quantidade")};
+}
+function ordered(rows,getKey){
+  return Array.from(groupBy(rows,getKey),([key,items])=>({key,items,...totals(items)}))
+    .sort((a,b)=>b.venda-a.venda||String(a.key).localeCompare(String(b.key)));
+}
+function filtered(r){return (!el("store").value||r.loja===el("store").value)&&(!el("group").value||r.grupo===el("group").value);}
+function storeDays(rows){return new Set(rows.map(r=>JSON.stringify([r.data,r.loja])));}
+function comparison(all,rows,start,end){
+  const days=1+Math.round((Date.parse(end)-Date.parse(start))/86400000);
+  const mensal=el("compare").value==="mes";
+  function previousDay(day){
+    if(!mensal)return shift(day,-days);
+    const last=shift(day.slice(0,8)+"01",-1);
+    return day.slice(8)<=last.slice(8)?last.slice(0,8)+day.slice(8):null;
+  }
+  const earlier=storeDays(all),now=storeDays(rows),pairs=new Set(),oldKeys=new Set();
+  for(const k of now){
+    const [day,shop]=JSON.parse(k),prev=previousDay(day),key=JSON.stringify([prev,shop]);
+    if(prev&&earlier.has(key)){pairs.add(k);oldKeys.add(key);}
+  }
+  const period=mensal?"mesmos dias do mês anterior":"intervalo anterior de "+days+" dia(s)";
+  if(!pairs.size)return "Ainda não há dias e lojas correspondentes para comparar com "+period+".";
+  const current=rows.filter(r=>pairs.has(JSON.stringify([r.data,r.loja])));
+  const previous=all.filter(r=>oldKeys.has(JSON.stringify([r.data,r.loja])));
+  const a=totals(current),b=totals(previous),delta=a.venda-b.venda;
+  let msg="Variação de "+brl(delta)+" sobre "+brl(b.venda)+" na base anterior ("+pct(delta,b.venda)+"). Comparação em "+pairs.size+" pares dia/loja de "+now.size+" atuais, contra "+period+".";
+  if([...current,...previous].some(r=>r.nivel==="loja"))return msg+" Há totais por loja sem detalhamento por SKU.";
+  const changes=new Map();
+  for(const [list,sign] of [[current,1],[previous,-1]])for(const r of list){
+    const v=changes.get(r.sku)||{name:r.produto,delta:0};v.delta+=sign*r.venda;changes.set(r.sku,v);
+  }
+  const driver=Array.from(changes.values()).sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta))[0];
+  if(driver&&driver.delta)msg+=" Maior movimento por SKU: "+driver.name+" ("+brl(driver.delta)+").";
+  if(a.margem!=null&&b.margem!=null&&a.venda>0&&b.venda>0){
+    msg+=" Margem bruta: "+dec.format(100*(a.margem/a.venda-b.margem/b.venda))+" p.p. de variação.";
+  }
+  if(driver&&driver.delta){
+    const sku=Array.from(changes).find(([,v])=>v===driver)[0];
+    const left=previous.filter(r=>r.sku===sku),right=current.filter(r=>r.sku===sku);
+    const units=new Set([...left,...right].map(r=>r.unidade));
+    const old=totals(left),latest=totals(right);
+    if(units.size===1&&left[0]?.unidade&&old.quantidade>0&&latest.quantidade>0){
+      const volume=(latest.quantidade-old.quantidade)*old.venda/old.quantidade;
+      msg+=" Nesse SKU, "+brl(volume)+" da variação vêm do volume ao preço médio anterior e "+brl(driver.delta-volume)+" da mudança de preço médio.";
+    }
+  }
+  return msg;
+}
+let page=0,selection=[];
+function renderProducts(){
+  const term=el("search").value.trim().toLocaleLowerCase("pt-BR");
+  const products=ordered(selection.filter(r=>r.nivel!=="loja"),r=>r.sku).filter(p=>(p.key+" "+p.items.at(-1).produto).toLocaleLowerCase("pt-BR").includes(term));
+  page=Math.min(page,Math.max(0,Math.ceil(products.length/20)-1));
+  el("products").innerHTML=products.slice(page*20,page*20+20).map(p=>{
+    const units=new Set(p.items.map(r=>r.unidade)),unit=units.size===1?p.items[0].unidade:null;
+    return row([p.items.at(-1).produto+" · "+p.key,brl(p.venda),unit&&p.quantidade!=null?dec.format(p.quantidade)+" "+unit:"s/d",brl(unit&&p.quantidade>0?p.venda/p.quantidade:null),brl(p.margem),brl(p.perda)]);
+  }).join("");
+  el("page").textContent=products.length?(page*20+1)+"–"+Math.min((page+1)*20,products.length)+" de "+products.length:"Nenhum produto";
+  el("prev").disabled=page===0;el("next").disabled=(page+1)*20>=products.length;
+}
+const row=cells=>"<tr>"+cells.map(v=>"<td>"+esc(v)+"</td>").join("")+"</tr>";
+function render(){
+  const start=el("start").value,end=el("end").value,all=base.fatos.filter(filtered);
+  selection=all.filter(r=>start&&end&&r.data>=start&&r.data<=end);
+  const days=ordered(selection,r=>r.data).sort((a,b)=>a.key.localeCompare(b.key));
+  const t=totals(selection);
+  el("coverage").textContent=!start||!end||start>end?"Escolha um intervalo válido.":days.length+" dias com dados · "+unique(selection.map(r=>r.loja)).length+" lojas · "+selection.length+" registros no recorte";
+  const cards=[["Venda líquida",brl(t.venda),"Total do período"],["Margem bruta",brl(t.margem),pct(t.margem,t.venda)+" das vendas"],["Perdas",brl(t.perda),pct(t.perda,t.venda)+" das vendas"],["Meta de venda",brl(t.meta),pct(t.venda,t.meta)+" de atingimento"]];
+  el("kpis").innerHTML=cards.map(c=>'<div class="card"><b>'+c[0]+'</b><strong>'+c[1]+'</strong><small>'+c[2]+'</small></div>').join("");
+  const max=days.reduce((m,d)=>Math.max(m,Math.abs(d.venda)),1);
+  el("trend").innerHTML=days.map(d=>'<div class="bar"><span>'+formatDate(d.key)+'</span><span class="track"><i class="fill '+(d.venda<0?'neg':'')+'" style="width:'+Math.abs(d.venda)/max*100+'%"></i></span><span>'+brl(d.venda)+'</span></div>').join("")||"Sem dados no período.";
+  const findings=[];
+  if(selection.length){
+    findings.push(comparison(all,selection,start,end));
+    const skus=ordered(selection.filter(r=>r.nivel!=="loja"),r=>r.sku),leader=skus[0];
+    if(leader) findings.push(leader.items.at(-1).produto+" lidera com "+brl(leader.venda)+" ("+pct(leader.venda,t.venda)+" das vendas líquidas).");
+    if(t.perda>0&&skus.length&&selection.every(r=>r.nivel!=="loja")){const top=skus.slice().sort((a,b)=>b.perda-a.perda)[0];findings.push(top.items.at(-1).produto+" concentra "+brl(top.perda)+" de perdas ("+pct(top.perda,t.perda)+" do valor registrado).");}
+    if(t.meta>0)findings.push((t.venda>=t.meta?"Venda acima ou em linha com a meta por ":"Faltam para a meta do período ")+brl(Math.abs(t.venda-t.meta))+".");
+  }
+  el("insights").innerHTML=findings.map(s=>'<p class="reading">'+esc(s)+'</p>').join("")||"Nenhum registro para analisar.";
+  const dim=el("grouping").value;
+  const ranked=ordered(selection,r=>dim.startsWith("extra:")?(r.extras[dim.slice(6)]||"Sem informação"):r[dim]);
+  el("ranking").innerHTML=ranked.slice(0,10).map(v=>row([v.key,brl(v.venda),brl(v.margem),brl(v.perda),brl(v.meta)])).join("");
+  renderProducts();
+}
+el("title").textContent=base.titulo;document.title=base.titulo+" · Compras";el("question").textContent=base.pergunta;
+const days=unique(base.fatos.map(r=>r.data));el("end").value=days.at(-1);el("start").value=days.at(-1).slice(0,8)+"01";
+for(const [field,id] of [["loja","store"],["grupo","group"]]){
+  el(id).add(option("","Todas"));for(const v of unique(base.fatos.map(r=>r[field])))el(id).add(option(v,v));
+}
+el("grouping").add(option("loja","Loja"));el("grouping").add(option("grupo","Família"));
+for(const k of unique(base.fatos.flatMap(r=>Object.keys(r.extras))))el("grouping").add(option("extra:"+k,k));
+el("imports").innerHTML="<table><thead><tr><th>Arquivo</th><th>Recebido (UTC)</th><th>Novas</th><th>Corrigidas</th><th>Iguais</th></tr></thead><tbody>"+base.cargas.map(row).join("")+"</tbody></table>";
+if(base.parecer){el("specialist").hidden=false;el("note").textContent=base.parecer;}
+for(const id of ["start","end","store","group","grouping","compare"])el(id).addEventListener("change",()=>{page=0;render();});
+el("search").addEventListener("input",()=>{page=0;renderProducts();});
+el("prev").onclick=()=>{page--;renderProducts();};el("next").onclick=()=>{page++;renderProducts();};render();
+</script></html>

@@ -1,0 +1,8 @@
+{
+  "titulo": "Abertura da semana · Loja Escola",
+  "periodo": "Semana de 7 de dezembro de 2026 · demonstração fictícia",
+  "leitura": "A equipe de recebimento encontrou duas entregas sem conferência. Compras precisa confirmar o agendamento antes do próximo pedido.",
+  "colunas": ["Pendência", "Responsável", "Prazo", "Como conferir"],
+  "linhas": [["Duas entregas sem conferência", "Compras", "08/12", "Comparar a agenda com os comprovantes"]],
+  "fonte": "Agenda de recebimento fictícia da Loja Escola"
+}

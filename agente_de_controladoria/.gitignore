@@ -1,0 +1,8 @@
+*
+!/.gitignore
+!/README.md
+!/AGENTS.md
+!/controladoria.py
+!/painel.template.html
+!/exemplo.json
+!/CASOS_DE_CONTROLADORIA.md

@@ -1,0 +1,4 @@
+{"recorte":"Loja Exemplo · gôndola fictícia de café · proposta de exposição",
+ "prateleiras":[{"id":"P1","largura_mm":600,"altura_mm":260,"profundidade_mm":300}],
+ "itens":[{"prateleira":"P1","sku":"Café A","largura_mm":100,"altura_mm":210,"profundidade_mm":100,"min_frentes":2,"max_frentes":4,"unidades_dia":6,"dias_entre_reposicoes":2},
+ {"prateleira":"P1","sku":"Café B","largura_mm":120,"altura_mm":180,"profundidade_mm":120,"min_frentes":1,"max_frentes":3,"unidades_dia":4,"dias_entre_reposicoes":2}]}

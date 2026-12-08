@@ -1,0 +1,46 @@
+{
+  "rede": "demonstracao",
+  "corte": "2026-12-08",
+  "fonte": "Exercício fictício da Loja Escola",
+  "campanha": "Ofertas da semana",
+  "inicio": "2026-12-09",
+  "fim": "2026-12-15",
+  "ofertas": [
+    {
+      "id": "A-1",
+      "loja": "Centro",
+      "arte_aprovada": true,
+      "sku": "SIM-10",
+      "produto": "Café 500 g",
+      "preco": 19.9,
+      "unidade": "pacote",
+      "canal": "Loja",
+      "responsavel": "Marketing",
+      "preco_conferido": true,
+      "imagem_liberada": true,
+      "mecanica": "leve_pague",
+      "levar": 3,
+      "pagar": 2
+    },
+    {
+      "id": "A-2",
+      "loja": "Bairro",
+      "arte_aprovada": false,
+      "sku": "SIM-10",
+      "produto": "Café 500 g",
+      "preco": 19.9,
+      "unidade": "pacote",
+      "canal": "Loja",
+      "responsavel": "Marketing",
+      "preco_conferido": true,
+      "imagem_liberada": true,
+      "mecanica": "progressiva",
+      "faixas": [
+        {
+          "a_partir": 2,
+          "preco": 18.5
+        }
+      ]
+    }
+  ]
+}

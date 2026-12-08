@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fragmento didático sem validade fiscal, assinatura ou identificação real. -->
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe" versao="4.00">
+  <NFe><infNFe Id="NFe33333333333333333333333333333333333333333333"><ide><mod>55</mod><tpAmb>1</tpAmb></ide>
+    <dest><CNPJ>00000000000000</CNPJ></dest><total><ICMSTot><vNF>1000.00</vNF></ICMSTot></total>
+  </infNFe></NFe>
+  <protNFe><infProt><tpAmb>1</tpAmb><chNFe>33333333333333333333333333333333333333333333</chNFe><nProt>FICTICIO</nProt><cStat>100</cStat></infProt></protNFe>
+</nfeProc>

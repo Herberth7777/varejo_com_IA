@@ -27,3 +27,5 @@ Quando a entrega for um documento, checklist, apresentação, planilha ou págin
 Escreva instruções, exemplos, nomes de arquivo e textos públicos em linguagem independente de marcas de assistentes de IA. Explique o que fazer com leitura de arquivos, execução local ou uma conversa de texto, conforme os recursos disponíveis. Use apenas dados fictícios nos exemplos públicos. Mantenha os arquivos reais, os mapeamentos do ERP e as entregas identificadas na área local da rede.
 
 Para legislação trabalhista, relações de consumo, contratos, convenções e normas aplicáveis à loja, siga o [Jurídico](agente_juridico/AGENTS.md). Informe local e data do fato e confira vigência na fonte oficial.
+
+Para criar o ERP da empresa do zero em Java, integrar compras, entradas, faturas ou preparar credenciais de homologação, siga o [especialista em ERP Java](criar_ERP_com_IA/AGENTS.md). Para demandas de lojas, recebimento, separação, expedição e confirmação, siga o [especialista em CD Java](plataforma_para_centro_de_distribuicao/AGENTS.md). Quando houver integração, alinhe a linha do pedido, a unidade e a origem dos movimentos entre as duas plataformas.

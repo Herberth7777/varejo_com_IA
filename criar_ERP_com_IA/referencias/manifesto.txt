@@ -1,0 +1,3 @@
+ofbiz-order.xml	01c78e5572954266264e51885e634fba1bf009754e5c5d88e50529353f009b38	https://raw.githubusercontent.com/apache/ofbiz-framework/66f2cea3626e3b8d4d5e5dc79653c8d510ef1071/applications/order/entitydef/entitymodel_view.xml
+idempiere-recebimento.java.txt	b9a9d826a6ca34c5f137bee766912bb0303eeaa726bfcc6be43d3f695f0b7823	https://raw.githubusercontent.com/idempiere/idempiere/a039cf5716c3f43791c7a785e1805e896a740c11/org.adempiere.base/src/org/compiere/model/MInOut.java
+java-nfe-configuracao.java.txt	78a27ea69f5c8de7632b5b1fa9b225bf9910098b89a97df99a497d99b1e3379b	https://raw.githubusercontent.com/Samuel-Oliveira/Java_NFe/f3cb6e6f6fae7dbc9cd4ea41b699b21e9422850b/src/test/java/br/com/swconsultoria/nfe/exemplos/ConfiguracaoTeste.java

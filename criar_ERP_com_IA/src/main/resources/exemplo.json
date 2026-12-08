@@ -1,0 +1,48 @@
+{
+  "rede": "demonstracao",
+  "modulo": "erp",
+  "eventos": [
+    {
+      "filial": "Loja Escola",
+      "pedido": "P-001",
+      "sku": "CAFE-500",
+      "tipo": "PEDIDO",
+      "origem": "Pedido fictício P-001",
+      "fornecedor": "Fornecedor Escola",
+      "quantidade": 20,
+      "precoUnitario": 12.5,
+      "instante": "2026-12-08T09:00:00Z",
+      "id": "ERP-01"
+    },
+    {
+      "filial": "Loja Escola",
+      "pedido": "P-001",
+      "sku": "CAFE-500",
+      "tipo": "RECEBIMENTO",
+      "origem": "Romaneio fictício R-01",
+      "quantidade": 16,
+      "instante": "2026-12-08T10:00:00Z",
+      "id": "ERP-02"
+    },
+    {
+      "filial": "Loja Escola",
+      "pedido": "P-001",
+      "sku": "CAFE-500",
+      "tipo": "FATURA_CONFERIDA",
+      "origem": "Fatura fictícia F-01",
+      "valor": 200,
+      "instante": "2026-12-08T11:00:00Z",
+      "id": "ERP-03"
+    },
+    {
+      "filial": "Loja Escola",
+      "pedido": "P-001",
+      "sku": "CAFE-500",
+      "tipo": "PAGAMENTO",
+      "origem": "Baixa fictícia B-01",
+      "valor": 80,
+      "instante": "2026-12-08T12:00:00Z",
+      "id": "ERP-04"
+    }
+  ]
+}

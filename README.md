@@ -4,6 +4,10 @@
 
 Escolha uma tarefa que você faz na loja, abra o especialista e experimente o pedido com **qualquer IA**. Cada pasta traz instruções em português. As demonstrações usam dados fictícios.
 
+[![Entrar no hub da comunidade](docs/imagens/botao-hub.svg)](https://varejocomia.herberth.dev/)
+
+No hub, busque experiências por tarefa, baixe os exemplos e conte como aplicou IA na sua loja.
+
 **[Abrir o guia visual](https://herberth7777.github.io/varejo_com_IA/)** · [Conhecer a Horizon Insights](https://www.horizonsinsights.com/) · [Baixar o projeto](https://github.com/Herberth7777/varejo_com_IA/archive/refs/heads/main.zip)
 
 ## Comece com um pedido

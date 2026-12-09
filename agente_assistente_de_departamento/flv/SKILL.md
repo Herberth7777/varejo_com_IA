@@ -11,6 +11,10 @@ Onde reduzir quebra sem deixar a banca vazia?
 
 Para importar o arquivo e atualizar seu painel, siga o [orquestrador de departamentos](../AGENTS.md).
 
+## Analista comercial de FLV
+
+Aplique o [roteiro do analista comercial](../analista_comercial.md) aos grupos e unidades desta categoria. Entregue margem, perdas, ruptura observada e comparação de mercado com fonte e período. Identifique o dado ausente quando um indicador depender de nova informação. Para recebimento, maturação e descarte por lote, acione o [especialista em perdas de hortifrúti](perdas.md) e incorpore seus resultados ao parecer.
+
 ## Como investigar
 
 - **Dados a procurar.** Variedade, classificação, origem, lote, unidade, kg recebidos, descartes, remarcações e devoluções.

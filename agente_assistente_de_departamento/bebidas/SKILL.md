@@ -11,6 +11,10 @@ O crescimento veio de mais litros vendidos ou da troca de embalagens?
 
 Para importar o arquivo e atualizar seu painel, siga o [orquestrador de departamentos](../AGENTS.md).
 
+## Analista comercial de Bebidas
+
+Aplique o [roteiro do analista comercial](../analista_comercial.md) aos grupos e unidades desta categoria. Entregue margem, perdas, ruptura observada e comparação de mercado com fonte e período. Identifique o dado ausente quando um indicador depender de nova informação.
+
 ## Como investigar
 
 - **Dados a procurar.** Litros por unidade, unidades por pack, canal, condição promocional e venda gelada quando identificada.

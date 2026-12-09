@@ -62,6 +62,8 @@ No hub, busque experiências por tarefa, baixe os exemplos e conte como aplicou 
 <details>
 <summary><strong>Ver os 16 departamentos e uma pergunta para cada comprador</strong></summary>
 
+Cada pasta inclui um [analista comercial de compras](agente_assistente_de_departamento/analista_comercial.md). Para tarefas de produção e perecíveis, abra [perdas do hortifrúti](agente_assistente_de_departamento/flv/perdas.md), [segmentação de cortes](agente_assistente_de_departamento/acougue/cortes.md) ou [custo e margem das receitas](agente_assistente_de_departamento/padaria/receitas.md).
+
 | Departamento | Exemplo de pedido |
 | --- | --- |
 | [Açougue](agente_assistente_de_departamento/acougue/SKILL.md) | Quais cortes geram margem suficiente para sustentar a compra da peça? |

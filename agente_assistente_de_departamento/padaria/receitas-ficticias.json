@@ -1,0 +1,10 @@
+{
+  "receitas": [{
+    "produto": "Pão de milho demonstrativo", "rendimento_vendavel": 12, "unidade_venda": "un",
+    "margem_desejada_pct": 30, "outros_custos_lote": 3,
+    "ingredientes": [
+      {"ingrediente": "Mistura de milho", "quantidade_embalagem": 5, "unidade_compra": "kg", "preco_embalagem": 25, "quantidade_usada": 2000, "unidade_uso": "g"},
+      {"ingrediente": "Leite", "quantidade_embalagem": 1, "unidade_compra": "l", "preco_embalagem": 5, "quantidade_usada": 1000, "unidade_uso": "ml"}
+    ]
+  }]
+}

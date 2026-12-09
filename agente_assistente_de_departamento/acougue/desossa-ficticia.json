@@ -1,0 +1,8 @@
+{"lotes": [{
+  "loja": "Loja Escola", "lote": "D01", "especie": "bovina", "peca": "contrafile_sem_osso",
+  "entrada_kg": 10, "aparas_kg": 1, "descarte_kg": 0.5, "remanescente_kg": 0.5,
+  "saidas": [
+    {"corte": "bife_contrafile", "sku": "00041", "kg": 7, "conferido_fisicamente": true},
+    {"corte": "bife_contrafile", "sku": "99999", "kg": 1, "conferido_fisicamente": true}
+  ]
+}]}

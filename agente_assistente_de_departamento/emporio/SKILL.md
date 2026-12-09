@@ -11,6 +11,10 @@ Quais itens de diferenciação sustentam margem sem imobilizar a compra?
 
 Para importar o arquivo e atualizar seu painel, siga o [orquestrador de departamentos](../AGENTS.md).
 
+## Analista comercial de Empório
+
+Aplique o [roteiro do analista comercial](../analista_comercial.md) aos grupos e unidades desta categoria. Entregue margem, perdas, ruptura observada e comparação de mercado com fonte e período. Identifique o dado ausente quando um indicador depender de nova informação.
+
 ## Como investigar
 
 - **Dados a procurar.** Origem, segmento, volume líquido, lote, estoque a custo e pedido mínimo por fornecedor.

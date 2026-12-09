@@ -391,5 +391,64 @@
     "resultado": "Se um segmento vender pouco, confira cadastro e dias disponíveis antes de retirar itens. Use somente atributos comprovados no cadastro ou rótulo ao classificar produtos.",
     "fonte": "agente_assistente_de_departamento/saudaveis/SKILL.md",
     "materiais": []
+  },
+  {
+    "id": "analista-comercial-compras",
+    "area": "Compras e categorias",
+    "titulo": "Margem, perda e ruptura por departamento",
+    "resumo": "Identifique qual loja e família explicam o desvio e confira se o mercado da categoria acompanhou o movimento.",
+    "metodo": "Compare lojas e períodos equivalentes. Some venda e CMV, confira a base de perda e conte faltas nas verificações de itens previstos. Registre fonte, praça e período da referência externa.",
+    "resultado": "No exemplo fictício, R$ 1.000 de venda com R$ 700 de CMV geram R$ 300 de margem bruta. Três faltas em 20 verificações correspondem a 15% de ruptura observada.",
+    "fonte": "agente_assistente_de_departamento/analista_comercial.md",
+    "materiais": []
+  },
+  {
+    "id": "perdas-lote-hortifruti",
+    "area": "Compras e categorias",
+    "titulo": "Quanto do lote de hortifrúti virou descarte?",
+    "resumo": "Concilie perdas, devoluções e saldo vendável por produto, loja e lote.",
+    "metodo": "Abra o exemplo e confira as pesagens, o motivo registrado e o custo unitário. Peça ao especialista que reconcilie o lote e ordene as perdas em reais.",
+    "resultado": "No exemplo fictício, 4 kg de descarte em 50 kg disponíveis representam 8% e R$ 20 a custo. Outros 2 kg voltaram ao fornecedor.",
+    "fonte": "agente_assistente_de_departamento/flv/perdas.md",
+    "materiais": [
+      [
+        "lotes-ficticios.json",
+        "agente_assistente_de_departamento/flv/lotes-ficticios.json"
+      ]
+    ]
+  },
+  {
+    "id": "segmentacao-cortes",
+    "area": "Compras e categorias",
+    "titulo": "Quais cortes estão aptos para venda?",
+    "resumo": "Cruze espécie, peça de origem, corte e SKU com o catálogo vigente da rede.",
+    "metodo": "Entregue ao especialista o catálogo homologado e as pesagens do lote. Confira identificação física, vínculo ativo e conciliação dos pesos.",
+    "resultado": "No exemplo fictício, 7 kg seguem no SKU aprovado e 1 kg fica pendente por código desconhecido.",
+    "fonte": "agente_assistente_de_departamento/acougue/cortes.md",
+    "materiais": [
+      [
+        "catalogo-ficticio.json",
+        "agente_assistente_de_departamento/acougue/catalogo-ficticio.json"
+      ],
+      [
+        "desossa-ficticia.json",
+        "agente_assistente_de_departamento/acougue/desossa-ficticia.json"
+      ]
+    ]
+  },
+  {
+    "id": "custo-receitas-padaria",
+    "area": "Compras e categorias",
+    "titulo": "Quanto cobrar pelo pão para atingir a margem desejada?",
+    "resumo": "Transforme o custo de cada ingrediente e o rendimento da fornada em preço por unidade.",
+    "metodo": "Informe embalagem, custo de compra, quantidade usada, rendimento vendável e margem sobre a venda. Abra a ficha para simular uma alteração no custo ou na meta.",
+    "resultado": "No exemplo fictício, um lote de R$ 18 rende 12 pães. Cada unidade custa R$ 1,50 e o preço sugerido para atingir 30% é R$ 2,15.",
+    "fonte": "agente_assistente_de_departamento/padaria/receitas.md",
+    "materiais": [
+      [
+        "receitas-ficticias.json",
+        "agente_assistente_de_departamento/padaria/receitas-ficticias.json"
+      ]
+    ]
   }
 ]

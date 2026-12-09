@@ -11,6 +11,10 @@ Qual benefício ou linha explica a mudança nas vendas de cuidados pessoais?
 
 Para importar o arquivo e atualizar seu painel, siga o [orquestrador de departamentos](../AGENTS.md).
 
+## Analista comercial de Perfumaria
+
+Aplique o [roteiro do analista comercial](../analista_comercial.md) aos grupos e unidades desta categoria. Entregue margem, perdas, ruptura observada e comparação de mercado com fonte e período. Identifique o dado ausente quando um indicador depender de nova informação.
+
 ## Como investigar
 
 - **Dados a procurar.** Benefício, marca, linha, volume, kit, lançamento, SKU do condicionador e identificação de cupom quando disponível.

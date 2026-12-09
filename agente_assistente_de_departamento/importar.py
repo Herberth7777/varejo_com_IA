@@ -141,6 +141,12 @@ def preparar(raw, formato, aba, pasta, total_loja=False):
             for k in ("venda","cmv","perda","meta","quantidade"):
                 payload[k] = numero(d.get(k), k != "quantidade")
             payload["extras"] = {k:v for k,v in d.items() if k not in ALIASES}
+            contagens = [d.get(k) for k in ("checagens elegiveis", "checagens em falta")]
+            if any(contagens):
+                if not all(re.fullmatch(r"[0-9]{1,12}", v or "") for v in contagens):
+                    raise ValueError("informe as duas contagens de checagens como inteiros não negativos")
+                if int(contagens[1]) > int(contagens[0]):
+                    raise ValueError("faltas excedem o número de checagens elegíveis")
             registros[chave] = json.dumps(payload, sort_keys=True, ensure_ascii=False, allow_nan=False)
         except (ValueError, InvalidOperation) as e:
             raise ValueError(f"Linha {idx}: {e}") from e
@@ -243,7 +249,7 @@ description: Analisa o desempenho de {titulo} com os dados e critérios fornecid
 
 Quais lojas ou famílias mais explicam a mudança nas vendas de {titulo}?
 
-Siga o [orquestrador](../AGENTS.md). Compare períodos de mesma cobertura e quantifique as contribuições com os campos recebidos. Ao cadastrar a área, personalize esta pergunta, os recortes, o cálculo e a decisão de compra com o gestor. Use apenas conceitos e nomes públicos de campos na skill. Guarde fatos da operação e o parecer em `local/`.
+Aplique o [roteiro do analista comercial](../analista_comercial.md) para margem, perdas, ruptura e mercado de {titulo}. Siga o [orquestrador](../AGENTS.md). Compare períodos de mesma cobertura e quantifique as contribuições com os campos recebidos. Ao cadastrar a área, personalize esta pergunta, os recortes, o cálculo e a decisão de compra com o gestor. Use apenas conceitos e nomes públicos de campos na skill. Guarde fatos da operação e o parecer em `local/`.
 """
     pasta.mkdir()
     (pasta / "SKILL.md").write_text(texto, encoding="utf-8")

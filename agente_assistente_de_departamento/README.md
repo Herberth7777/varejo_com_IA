@@ -18,6 +18,16 @@ A IA organiza o histórico na sua máquina. Abra o arquivo `local/painel.html` d
 
 Abra novamente o HTML ou atualize a página se ela já estiver aberta. Para criar outra área, basta pedir **“Meu departamento é Flores. Aqui estão o nome e a base. Crie meu especialista e meu primeiro painel.”**
 
+## O que o analista de compras entrega
+
+Cada departamento acompanha margem, perdas, ruptura e mercado com o [roteiro comercial](analista_comercial.md). Três tarefas têm especialistas próprios. Abra um exemplo e experimente com a IA de sua preferência.
+
+| Tarefa | Pedido para experimentar |
+| --- | --- |
+| [Perdas no FLV](flv/perdas.md) | Quanto do tomate foi descartado, quanto voltou ao fornecedor e o saldo do lote fecha? |
+| [Segmentação dos cortes](acougue/cortes.md) | Confira cada corte com a peça de origem e o SKU autorizado. O que pode seguir para venda e o que precisa de conferência? |
+| [Receitas da padaria](padaria/receitas.md) | Minha receita rende 12 pães. Quanto custa cada um e qual preço atende à minha margem de 30%? |
+
 ## Especialistas
 
 | Departamento | Pergunta de compra |

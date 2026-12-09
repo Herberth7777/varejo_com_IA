@@ -11,6 +11,10 @@ Quais cortes geram margem suficiente para sustentar a compra da peça?
 
 Para importar o arquivo e atualizar seu painel, siga o [orquestrador de departamentos](../AGENTS.md).
 
+## Analista comercial de Açougue
+
+Aplique o [roteiro do analista comercial](../analista_comercial.md) aos grupos e unidades desta categoria. Entregue margem, perdas, ruptura observada e comparação de mercado com fonte e período. Identifique o dado ausente quando um indicador depender de nova informação. Para vínculo da peça e do corte com o SKU autorizado para venda, acione o [especialista em segmentação de cortes](cortes.md) e incorpore seus resultados ao parecer.
+
 ## Como investigar
 
 - **Dados a procurar.** Espécie, peça de origem, corte, kg recebidos, kg aproveitáveis, custo do lote e destino das aparas.

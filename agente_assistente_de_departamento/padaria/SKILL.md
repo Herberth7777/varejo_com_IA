@@ -11,6 +11,10 @@ Qual fornada precisa mudar de tamanho ou horário?
 
 Para importar o arquivo e atualizar seu painel, siga o [orquestrador de departamentos](../AGENTS.md).
 
+## Analista comercial de Padaria
+
+Aplique o [roteiro do analista comercial](../analista_comercial.md) aos grupos e unidades desta categoria. Entregue margem, perdas, ruptura observada e comparação de mercado com fonte e período. Identifique o dado ausente quando um indicador depender de nova informação. Para custo de ingredientes, rendimento vendável e preço por produto, acione o [especialista em receitas e margem](receitas.md) e incorpore seus resultados ao parecer.
+
 ## Como investigar
 
 - **Dados a procurar.** Produção própria ou revenda, fornada, horário, quantidade produzida, venda, sobra, reaproveitamento e ficha técnica.

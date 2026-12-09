@@ -35,6 +35,20 @@ function totals(rows){
   const venda=sum("venda"),cmv=sum("cmv");
   return {venda,margem:cmv==null?null:venda-cmv,perda:sum("perda"),meta:sum("meta"),quantidade:sum("quantidade")};
 }
+function leituraRuptura(rows) {
+  let elegiveis = 0, faltas = 0, linhas = 0;
+  for (const registro of rows) {
+    const total = registro.extras["checagens elegiveis"];
+    const falta = registro.extras["checagens em falta"];
+    if (!/^[0-9]{1,12}$/.test(total) || !/^[0-9]{1,12}$/.test(falta) || Number(falta) > Number(total)) continue;
+    elegiveis += Number(total);
+    faltas += Number(falta);
+    linhas++;
+  }
+  if (!elegiveis) return "Ruptura: sem checagens elegíveis no recorte.";
+  return "Ruptura observada: " + pct(faltas, elegiveis) + " (" + faltas + " faltas em " + elegiveis +
+    " verificações). Cobertura informada em " + linhas + " de " + rows.length + " registros.";
+}
 function ordered(rows,getKey){
   return Array.from(groupBy(rows,getKey),([key,items])=>({key,items,...totals(items)}))
     .sort((a,b)=>b.venda-a.venda||String(a.key).localeCompare(String(b.key)));
@@ -107,7 +121,7 @@ function render(){
   el("trend").innerHTML=days.map(d=>'<div class="bar"><span>'+formatDate(d.key)+'</span><span class="track"><i class="fill '+(d.venda<0?'neg':'')+'" style="width:'+Math.abs(d.venda)/max*100+'%"></i></span><span>'+brl(d.venda)+'</span></div>').join("")||"Sem dados no período.";
   const findings=[];
   if(selection.length){
-    findings.push(comparison(all,selection,start,end));
+    findings.push(comparison(all,selection,start,end), leituraRuptura(selection));
     const skus=ordered(selection.filter(r=>r.nivel!=="loja"),r=>r.sku),leader=skus[0];
     if(leader) findings.push(leader.items.at(-1).produto+" lidera com "+brl(leader.venda)+" ("+pct(leader.venda,t.venda)+" das vendas líquidas).");
     if(t.perda>0&&skus.length&&selection.every(r=>r.nivel!=="loja")){const top=skus.slice().sort((a,b)=>b.perda-a.perda)[0];findings.push(top.items.at(-1).produto+" concentra "+brl(top.perda)+" de perdas ("+pct(top.perda,t.perda)+" do valor registrado).");}

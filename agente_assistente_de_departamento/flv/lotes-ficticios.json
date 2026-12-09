@@ -1,0 +1,8 @@
+{
+  "lotes": [{
+    "loja": "Loja Escola", "sku": "T01", "lote": "Tomate A", "unidade": "kg",
+    "inicial": 10, "recebida": 40, "transferencia_entrada": 0, "vendida": 36,
+    "devolvida": 2, "transferencia_saida": 0, "descarte": 4, "final_vendavel": 8,
+    "custo_por_unidade": 5, "motivo": "Amassamento registrado na exposição"
+  }]
+}
